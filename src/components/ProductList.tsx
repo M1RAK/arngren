@@ -13,7 +13,7 @@ export default function ProductList({ products }: { products: Product[] }) {
           {product.newArrival && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">New</span>}
         </div>
         <div className="mt-3 flex items-start justify-between gap-2"><h2 className="font-semibold leading-snug group-hover:text-orange-700">{product.name}</h2><span className="shrink-0 text-sm font-bold">{formatMoney(product.priceMinor, product.currency)}</span></div>
-        <p className="mt-1 text-xs text-gray-500">{product.availability === "in_stock" ? "In stock" : product.availability === "low_stock" ? "Low stock" : product.availability === "preorder" ? "Preorder" : "Sold out"}</p>
+        <p className="mt-1 text-xs text-gray-500">{product.availability === "in_stock" ? "In stock" : product.availability === "low_stock" ? "Low stock" : product.availability === "preorder" ? "Preorder" : product.availability === "unverified" ? "Check availability" : "Sold out"}</p>
       </Link>
     </article>)}
   </div>;
