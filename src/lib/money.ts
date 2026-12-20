@@ -4,6 +4,7 @@ export function formatMoney(amountMinor: number, currency: CurrencyCode = "NOK")
   return new Intl.NumberFormat("nb-NO", {
     style: "currency",
     currency,
+    currencyDisplay: "code",
     maximumFractionDigits: 0,
   }).format(amountMinor / 100);
 }

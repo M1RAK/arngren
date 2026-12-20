@@ -1,7 +1,48 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import Menu from "./Menu";
 import SearchBar from "./SearchBar";
 import NavIcons from "./NavIcons";
+import { MenuIcon, TruckIcon } from "./Icons";
+import { getCategories } from "@/lib/catalog";
+import { shippingBadge } from "@/data/site";
+
 export default function Navbar() {
- return <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur"><div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 md:px-8"><div className="md:hidden"><Menu/></div><Link href="/" className="shrink-0 text-2xl font-black tracking-tight">ARNGREN<span className="text-orange-600">.</span></Link><nav className="hidden items-center gap-6 text-sm font-medium lg:flex"><Link href="/list">Shop all</Link><Link href="/list?cat=electric-vehicles">Electric vehicles</Link><Link href="/list?cat=electronics">Electronics</Link><Link href="/list?cat=tools-workshop">Tools</Link></nav><div className="hidden max-w-md flex-1 md:block"><SearchBar/></div><NavIcons/></div><div className="border-t px-4 py-2 md:hidden"><SearchBar/></div></header>;
+  const categories = getCategories();
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 md:h-[72px] md:gap-8 md:px-8">
+        <div className="lg:hidden">
+          <Menu categories={categories} />
+        </div>
+        <Link href="/" aria-label="Arngren home" className="shrink-0">
+          <Logo />
+        </Link>
+        <div className="hidden flex-1 md:block md:max-w-xl">
+          <SearchBar />
+        </div>
+        <div className="ml-auto">
+          <NavIcons />
+        </div>
+      </div>
+      <nav className="hidden border-t border-line/70 lg:block" aria-label="Categories">
+        <div className="mx-auto flex h-12 max-w-7xl items-center gap-8 px-8 text-sm">
+          <Link href="/list" className="flex items-center gap-2 font-semibold">
+            <MenuIcon className="h-5 w-5" /> All categories
+          </Link>
+          {categories.map((c) => (
+            <Link key={c.slug} href={`/list?cat=${c.slug}`} className="hover:text-brand">
+              {c.name}
+            </Link>
+          ))}
+          <span className="ml-auto flex items-center gap-2 rounded-full bg-brand/15 px-4 py-1.5 text-xs font-semibold text-brand-dark">
+            <TruckIcon className="h-4 w-4" /> {shippingBadge}
+          </span>
+        </div>
+      </nav>
+      <div className="px-4 pb-3 md:hidden">
+        <SearchBar />
+      </div>
+    </header>
+  );
 }

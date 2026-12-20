@@ -1,0 +1,88 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import type { Product } from "@/types/catalog";
+import { formatMoney } from "@/lib/money";
+import { useCartStore } from "@/hooks/useCartStore";
+import { useWishlistStore } from "@/hooks/useWishlistStore";
+import { CartIcon, HeartIcon } from "./Icons";
+import AvailabilityBadge from "./AvailabilityBadge";
+
+export default function ProductCard({
+  product,
+  layout = "grid",
+}: {
+  product: Product;
+  layout?: "grid" | "list";
+}) {
+  const addItem = useCartStore((s) => s.addItem);
+  const cartHydrated = useCartStore((s) => s.hydrated);
+  const liked = useWishlistStore((s) => s.ids.includes(product.id));
+  const wishlistHydrated = useWishlistStore((s) => s.hydrated);
+  const toggle = useWishlistStore((s) => s.toggle);
+  const [added, setAdded] = useState(false);
+
+  const purchasable = product.availability === "in_stock" || product.availability === "low_stock";
+  const isList = layout === "list";
+  const buttonCls =
+    "flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60";
+
+  return (
+    <article
+      className={`group flex min-w-0 rounded-2xl border border-line bg-white p-3 shadow-card ${
+        isList ? "flex-col gap-4 sm:flex-row sm:items-center" : "flex-col"
+      }`}
+    >
+      <Link
+        href={`/${product.slug}`}
+        className={`relative block aspect-square overflow-hidden rounded-xl bg-sand ${isList ? "sm:w-44 sm:shrink-0" : ""}`}
+      >
+        <Image
+          src={product.images[0]?.src || "/product.png"}
+          alt={product.images[0]?.alt || product.name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className="object-contain p-5 transition-transform duration-300 group-hover:scale-105"
+        />
+        <AvailabilityBadge availability={product.availability} className="absolute left-2 top-2" />
+      </Link>
+      <div className={`mt-3 flex flex-1 flex-col ${isList ? "sm:mt-0" : ""}`}>
+        <div className="flex items-start justify-between gap-2">
+          <Link href={`/${product.slug}`} className="font-medium leading-snug hover:text-brand">
+            {product.name}
+          </Link>
+          <button
+            type="button"
+            aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+            aria-pressed={wishlistHydrated && liked}
+            onClick={() => toggle(product.id)}
+            className="shrink-0 text-ink/70 hover:text-brand"
+          >
+            <HeartIcon className="h-5 w-5" fill={wishlistHydrated && liked ? "#ea6a1a" : "none"} stroke={wishlistHydrated && liked ? "#ea6a1a" : "currentColor"} />
+          </button>
+        </div>
+        <p className="mt-1 text-lg font-extrabold">{formatMoney(product.priceMinor, product.currency)}</p>
+        <div className="mt-3 pt-1 sm:mt-auto">
+          {purchasable ? (
+            <button
+              type="button"
+              disabled={!cartHydrated}
+              onClick={() => {
+                addItem(product.id, 1);
+                setAdded(true);
+              }}
+              className={buttonCls}
+            >
+              <CartIcon className="h-4 w-4" /> {added ? "Added ✓" : "Add to cart"}
+            </button>
+          ) : (
+            <Link href={`/${product.slug}`} className={buttonCls}>
+              View details
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

@@ -1,4 +1,42 @@
 "use client";
-import Image from "next/image";import Link from "next/link";import { useState } from "react";
-const slides=[{eyebrow:"A little bit of everything",title:"For the curious.",copy:"Machines, gadgets and wonderfully useful oddities.",image:"/product.png",tone:"from-orange-100 to-amber-50",href:"/list"},{eyebrow:"Move differently",title:"Electric freedom.",copy:"Explore electric rides and clever ways to get around.",image:"/product.png",tone:"from-slate-100 to-blue-50",href:"/list?cat=electric-vehicles"},{eyebrow:"Make things happen",title:"Tools for the job.",copy:"Workshop essentials and equipment worth discovering.",image:"/product.png",tone:"from-lime-100 to-stone-50",href:"/list?cat=tools-workshop"}];
-export default function Slider(){const [current,setCurrent]=useState(0);const slide=slides[current];return <section className={`relative overflow-hidden bg-gradient-to-r ${slide.tone}`}><div className="mx-auto grid min-h-[520px] max-w-7xl items-center gap-8 px-6 py-14 md:grid-cols-2 md:px-8"><div className="relative z-10"><p className="text-xs font-bold uppercase tracking-[.25em] text-orange-700">{slide.eyebrow}</p><h1 className="mt-5 max-w-xl text-5xl font-black leading-[1.02] tracking-tight md:text-7xl">{slide.title}</h1><p className="mt-5 max-w-md text-base leading-7 text-gray-600">{slide.copy}</p><Link href={slide.href} className="mt-8 inline-flex rounded-full bg-[#211b17] px-7 py-4 text-sm font-semibold text-white">Explore the catalogue ↗</Link></div><div className="relative mx-auto aspect-square w-full max-w-lg"><Image src={slide.image} alt="" fill priority className="object-contain p-10"/></div></div><div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">{slides.map((item,index)=><button key={item.title} aria-label={`Show slide ${index+1}`} onClick={()=>setCurrent(index)} className={`h-2 rounded-full transition-all ${current===index?"w-8 bg-orange-600":"w-2 bg-gray-400"}`}/>)}</div></section>}
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRightIcon } from "./Icons";
+
+const slides = [
+  { title: "Discover something different.", copy: "Electronics, vehicles, tools and more – all in one place.", cta: "Explore products", href: "/list", image: "/product.png" },
+  { title: "Electric freedom.", copy: "Scooters, bikes and clever ways to get around.", cta: "Shop electric vehicles", href: "/list?cat=electric-vehicles", image: "/product.png" },
+  { title: "Tools for the job.", copy: "Workshop essentials and equipment worth discovering.", cta: "Shop tools", href: "/list?cat=tools-workshop", image: "/product.png" },
+];
+
+export default function Slider() {
+  const [current, setCurrent] = useState(0);
+  const slide = slides[current];
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-r from-[#f1e9df] via-[#e4dbd0] to-[#cfc6bb]">
+      <div className="mx-auto grid min-h-[340px] max-w-7xl items-center gap-4 px-4 py-10 md:min-h-[420px] md:grid-cols-2 md:px-8">
+        <div className="relative z-10">
+          <h1 className="max-w-xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">{slide.title}</h1>
+          <p className="mt-5 max-w-sm text-lg leading-snug text-ink/80">{slide.copy}</p>
+          <Link href={slide.href} className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-brand-dark">
+            {slide.cta} <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="relative mx-auto hidden aspect-[4/3] w-full max-w-xl md:block">
+          <Image src={slide.image} alt="" fill priority className="object-contain" />
+        </div>
+      </div>
+      <div className="absolute bottom-4 left-4 flex gap-2 md:left-[max(2rem,calc((100%-80rem)/2+2rem))]">
+        {slides.map((item, index) => (
+          <button
+            key={item.title}
+            aria-label={`Show slide ${index + 1}`}
+            onClick={() => setCurrent(index)}
+            className={`h-2.5 w-2.5 rounded-full ${current === index ? "bg-ink" : "bg-white/80"}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

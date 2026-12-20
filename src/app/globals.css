@@ -2,10 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-
-.scrollbar-hide{
+.scrollbar-hide {
   scrollbar-width: none;
 }
