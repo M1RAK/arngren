@@ -19,7 +19,7 @@ An independent frontend redesign experiment for Arngren, built with Next.js, Rea
 - `src/lib/money.ts`: currency formatting
 - `src/hooks/useCartStore.ts`: Zustand cart persisted in browser storage
 
-The seed catalogue is prototype data. Product details, prices, availability and images are not verified live Arngren inventory. Replace the illustrative records with verified catalogue data before presenting this as a real shop.
+The seed catalogue is a curated transcription of product names and displayed NOK prices from Arngren category pages inspected on 20 Dec 2026. The source pages warn that products may have been discontinued or prices may have changed. Stock is marked unverified and add-to-cart is disabled until availability is confirmed. Product images remain neutral placeholders until original assets can be matched reliably. This is a research prototype, not a live shop.
 
 ## Run locally
 
