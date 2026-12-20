@@ -1,7 +1,7 @@
 import CategoryList from "@/components/CategoryList";
 import ProductList from "@/components/ProductList";
 import Slider from "@/components/Slider";
-import { getFeaturedProducts, getNewArrivals } from "@/lib/catalog";
+import { getFeaturedProducts, queryProducts } from "@/lib/catalog";
 
 export default function HomePage() {
   return (
@@ -19,8 +19,8 @@ export default function HomePage() {
         <CategoryList />
       </section>
       <section className="mx-auto mt-24 max-w-7xl px-4 md:px-8">
-        <div className="mb-8"><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-600">Fresh on the shelves</p><h2 className="mt-2 text-3xl font-bold">New arrivals</h2></div>
-        <ProductList products={getNewArrivals(4)} />
+        <div className="mb-8"><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-600">Curious finds</p><h2 className="mt-2 text-3xl font-bold">A few more discoveries</h2></div>
+        <ProductList products={queryProducts({ sort: "price-asc", pageSize: 4 }).items} />
       </section>
     </main>
   );
