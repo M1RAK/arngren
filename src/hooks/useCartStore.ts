@@ -28,4 +28,4 @@ export const useCartStore = create<CartState>()(persist((set)=>({
   removeItem:(productId)=>set((state)=>({items:state.items.filter((item)=>item.productId!==productId)})),
   setQuantity:(productId,quantity)=>set((state)=>({items:state.items.map((item)=>item.productId===productId?{...item,quantity}:item)})),
   clearCart:()=>set({items:[]}),
-}),{name:"arngren-cart",onRehydrateStorage:()=> (state)=>state?.setHydrated(true)}));
+}),{name:"arngren-cart",skipHydration:true,onRehydrateStorage:()=> (state)=>state?.setHydrated(true)}));
