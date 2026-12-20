@@ -1,38 +1,6 @@
-import { wixClientServer } from "@/lib/wixClientServer";
 import Image from "next/image";
 import Link from "next/link";
-
-const CategoryList = async () => {
-  const wixClient = await wixClientServer();
-
-  const cats = await wixClient.collections.queryCollections().find();
-
-  return (
-    <div className="px-4 overflow-x-scroll scrollbar-hide">
-      <div className="flex gap-4 md:gap-8">
-        {cats.items.map((item) => (
-          <Link
-            href={`/list?cat=${item.slug}`}
-            className="flex-shrink-0 w-full sm:w-1/2 lg:w-1/4 xl:w-1/6"
-            key={item._id}
-          >
-            <div className="relative bg-slate-100 w-full h-96">
-              <Image
-                src={item.media?.mainMedia?.image?.url || "cat.png"}
-                alt=""
-                fill
-                sizes="20vw"
-                className="object-cover"
-              />
-            </div>
-            <h1 className="mt-8 font-light text-xl tracking-wide">
-              {item.name}
-            </h1>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default CategoryList;
+import { getCategories } from "@/lib/catalog";
+export default function CategoryList() {
+  return <div className="overflow-x-auto px-4 pb-3 scrollbar-hide"><div className="mx-auto flex max-w-7xl gap-4 md:px-4">{getCategories().map((category) => <Link href={`/list?cat=${category.slug}`} key={category.id} className="group w-48 shrink-0"><div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#f3f1ed]"><Image src={category.image} alt="" fill className="object-cover transition-transform group-hover:scale-105"/></div><h3 className="mt-3 font-semibold">{category.name}</h3><p className="text-xs text-gray-500">{category.productCount} items</p></Link>)}</div></div>;
+}
