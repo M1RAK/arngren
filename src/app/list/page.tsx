@@ -9,8 +9,8 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
   const page = queryProducts({
     category: category?.id,
     search: searchParams.name,
-    minPrice: searchParams.min ? Number(searchParams.min) * 100 : undefined,
-    maxPrice: searchParams.max ? Number(searchParams.max) * 100 : undefined,
+    minPrice: searchParams.min && Number.isFinite(Number(searchParams.min)) ? Number(searchParams.min) * 100 : undefined,
+    maxPrice: searchParams.max && Number.isFinite(Number(searchParams.max)) ? Number(searchParams.max) * 100 : undefined,
     sort: searchParams.sort === "price-asc" || searchParams.sort === "price-desc" || searchParams.sort === "newest" || searchParams.sort === "name-asc" ? searchParams.sort : "featured",
     page: Number(searchParams.page || 1),
     pageSize: 12,
