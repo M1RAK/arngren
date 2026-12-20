@@ -1,68 +1,31 @@
+"use client";
 import { create } from "zustand";
-import { currentCart } from "@wix/ecom";
-import { WixClient } from "@/context/wixContext";
+import { persist } from "zustand/middleware";
+import { getProductById } from "@/lib/catalog";
 
+export type CartLine = { productId: string; quantity: number };
 type CartState = {
-  cart: currentCart.Cart;
-  isLoading: boolean;
-  counter: number;
-  getCart: (wixClient: WixClient) => void;
-  addItem: (
-    wixClient: WixClient,
-    productId: string,
-    variantId: string,
-    quantity: number
-  ) => void;
-  removeItem: (wixClient: WixClient, itemId: string) => void;
+  items: CartLine[];
+  hydrated: boolean;
+  setHydrated: (value: boolean) => void;
+  addItem: (productId: string, quantity: number) => void;
+  removeItem: (productId: string) => void;
+  setQuantity: (productId: string, quantity: number) => void;
+  clearCart: () => void;
 };
-
-export const useCartStore = create<CartState>((set) => ({
-  cart: [],
-  isLoading: true,
-  counter: 0,
-  getCart: async (wixClient) => {
-    try {
-      const cart = await wixClient.currentCart.getCurrentCart();
-      set({
-        cart: cart || [],
-        isLoading: false,
-        counter: cart?.lineItems.length || 0,
-      });
-    } catch (err) {
-      set((prev) => ({ ...prev, isLoading: false }));
-    }
-  },
-  addItem: async (wixClient, productId, variantId, quantity) => {
-    set((state) => ({ ...state, isLoading: true }));
-    const response = await wixClient.currentCart.addToCurrentCart({
-      lineItems: [
-        {
-          catalogReference: {
-            appId: process.env.NEXT_PUBLIC_WIX_APP_ID!,
-            catalogItemId: productId,
-            ...(variantId && { options: { variantId } }),
-          },
-          quantity: quantity,
-        },
-      ],
-    });
-
-    set({
-      cart: response.cart,
-      counter: response.cart?.lineItems.length,
-      isLoading: false,
-    });
-  },
-  removeItem: async (wixClient, itemId) => {
-    set((state) => ({ ...state, isLoading: true }));
-    const response = await wixClient.currentCart.removeLineItemsFromCurrentCart(
-      [itemId]
-    );
-
-    set({
-      cart: response.cart,
-      counter: response.cart?.lineItems.length,
-      isLoading: false,
-    });
-  },
-}));
+export const useCartStore = create<CartState>()(persist((set)=>({
+  items: [], hydrated: false,
+  setHydrated: (value)=>set({hydrated:value}),
+  addItem: (productId, quantity)=>set((state)=>{
+    const product=getProductById(productId);
+    if (!product || product.availability==="out_of_stock") return state;
+    const existing=state.items.find((item)=>item.productId===productId);
+    const next=existing
+      ? state.items.map((item)=>item.productId===productId?{...item,quantity:Math.min(item.quantity+quantity,product.stockQuantity ?? 99)}:item)
+      : [...state.items,{productId,quantity:Math.min(quantity,product.stockQuantity ?? 99)}];
+    return {items:next};
+  }),
+  removeItem:(productId)=>set((state)=>({items:state.items.filter((item)=>item.productId!==productId)})),
+  setQuantity:(productId,quantity)=>set((state)=>({items:state.items.map((item)=>item.productId===productId?{...item,quantity}:item)})),
+  clearCart:()=>set({items:[]}),
+}),{name:"arngren-cart",onRehydrateStorage:()=> (state)=>state?.setHydrated(true)}));
