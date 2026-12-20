@@ -1,6 +1,6 @@
 export type CurrencyCode = "NOK";
 
-export type ProductAvailability = "in_stock" | "low_stock" | "out_of_stock" | "preorder";
+export type ProductAvailability = "in_stock" | "low_stock" | "out_of_stock" | "preorder" | "unverified";
 
 export type ProductCondition = "new" | "used" | "refurbished";
 
