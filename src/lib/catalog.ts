@@ -37,7 +37,8 @@ export function getNewArrivals(limit?: number): Product[] {
 
 export function queryProducts(query: ProductQuery = {}): ProductPage {
   const pageSize = Math.max(1, query.pageSize ?? DEFAULT_PAGE_SIZE);
-  const page = Math.max(1, query.page ?? 1);
+  const requestedPage = Number.isFinite(query.page) ? (query.page ?? 1) : 1;
+  const page = Math.max(1, requestedPage);
   const search = query.search?.trim().toLocaleLowerCase();
 
   let result = products.filter((product) => {
