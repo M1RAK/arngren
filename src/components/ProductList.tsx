@@ -1,110 +1,20 @@
-import { wixClientServer } from "@/lib/wixClientServer";
-import { products } from "@wix/stores";
 import Image from "next/image";
 import Link from "next/link";
-import DOMPurify from "isomorphic-dompurify";
-import Pagination from "./Pagination";
+import type { Product } from "@/types/catalog";
+import { formatMoney } from "@/lib/money";
 
-const PRODUCT_PER_PAGE = 8;
-
-const ProductList = async ({
-  categoryId,
-  limit,
-  searchParams,
-}: {
-  categoryId: string;
-  limit?: number;
-  searchParams?: any;
-}) => {
-  const wixClient = await wixClientServer();
-
-  const productQuery = wixClient.products
-    .queryProducts()
-    .startsWith("name", searchParams?.name || "")
-    .eq("collectionIds", categoryId)
-    .hasSome(
-      "productType",
-      searchParams?.type ? [searchParams.type] : ["physical", "digital"]
-    )
-    .gt("priceData.price", searchParams?.min || 0)
-    .lt("priceData.price", searchParams?.max || 999999)
-    .limit(limit || PRODUCT_PER_PAGE)
-    .skip(
-      searchParams?.page
-        ? parseInt(searchParams.page) * (limit || PRODUCT_PER_PAGE)
-        : 0
-    );
-  // .find();
-
-  if (searchParams?.sort) {
-    const [sortType, sortBy] = searchParams.sort.split(" ");
-
-    if (sortType === "asc") {
-      productQuery.ascending(sortBy);
-    }
-    if (sortType === "desc") {
-      productQuery.descending(sortBy);
-    }
-  }
-
-  const res = await productQuery.find();
-
-  return (
-    <div className="mt-12 flex gap-x-8 gap-y-16 justify-between flex-wrap">
-      {res.items.map((product: products.Product) => (
-        <Link
-          href={"/" + product.slug}
-          className="w-full flex flex-col gap-4 sm:w-[45%] lg:w-[22%]"
-          key={product._id}
-        >
-          <div className="relative w-full h-80">
-            <Image
-              src={product.media?.mainMedia?.image?.url || "/product.png"}
-              alt=""
-              fill
-              sizes="25vw"
-              className="absolute object-cover rounded-md z-10 hover:opacity-0 transition-opacity easy duration-500"
-            />
-            {product.media?.items && (
-              <Image
-                src={product.media?.items[1]?.image?.url || "/product.png"}
-                alt=""
-                fill
-                sizes="25vw"
-                className="absolute object-cover rounded-md"
-              />
-            )}
-          </div>
-          <div className="flex justify-between">
-            <span className="font-medium">{product.name}</span>
-            <span className="font-semibold">${product.price?.price}</span>
-          </div>
-          {product.additionalInfoSections && (
-            <div
-              className="text-sm text-gray-500"
-              dangerouslySetInnerHTML={{
-                __html: DOMPurify.sanitize(
-                  product.additionalInfoSections.find(
-                    (section: any) => section.title === "shortDesc"
-                  )?.description || ""
-                ),
-              }}
-            ></div>
-          )}
-          <button className="rounded-2xl ring-1 ring-lama text-lama w-max py-2 px-4 text-xs hover:bg-lama hover:text-white">
-            Add to Cart
-          </button>
-        </Link>
-      ))}
-      {searchParams?.cat || searchParams?.name ? (
-        <Pagination
-          currentPage={res.currentPage || 0}
-          hasPrev={res.hasPrev()}
-          hasNext={res.hasNext()}
-        />
-      ) : null}
-    </div>
-  );
-};
-
-export default ProductList;
+export default function ProductList({ products }: { products: Product[] }) {
+  if (!products.length) return <div className="rounded-xl border border-dashed p-12 text-center text-gray-500">No products match those filters. Try widening your search.</div>;
+  return <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+    {products.map((product) => <article key={product.id} className="group min-w-0">
+      <Link href={`/${product.slug}`} className="block">
+        <div className="relative aspect-square overflow-hidden rounded-xl bg-[#f3f1ed]">
+          <Image src={product.images[0]?.src || "/product.png"} alt={product.images[0]?.alt || product.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-contain p-5 transition-transform duration-300 group-hover:scale-105"/>
+          {product.newArrival && <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">New</span>}
+        </div>
+        <div className="mt-3 flex items-start justify-between gap-2"><h2 className="font-semibold leading-snug group-hover:text-orange-700">{product.name}</h2><span className="shrink-0 text-sm font-bold">{formatMoney(product.priceMinor, product.currency)}</span></div>
+        <p className="mt-1 text-xs text-gray-500">{product.availability === "in_stock" ? "In stock" : product.availability === "low_stock" ? "Low stock" : product.availability === "preorder" ? "Preorder" : "Sold out"}</p>
+      </Link>
+    </article>)}
+  </div>;
+}
