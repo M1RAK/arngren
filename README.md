@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Arngren frontend concept
 
-## Getting Started
+An independent frontend redesign experiment for Arngren, built with Next.js, React, TypeScript, Tailwind CSS and Zustand.
 
-First, run the development server:
+## Current scope
+
+- Responsive homepage with featured products, categories and new arrivals
+- Local catalogue with search, category filtering, price filtering, sorting and pagination
+- Product detail pages with image gallery and specifications
+- Persistent browser-local shopping bag
+- No Wix, authentication provider, commerce backend or payment integration
+
+## Data layer
+
+- `src/types/catalog.ts`: typed product, category, variant and query contracts
+- `src/data/products.ts`: illustrative local product records
+- `src/data/categories.ts`: local category records
+- `src/lib/catalog.ts`: catalogue query and lookup functions
+- `src/lib/money.ts`: currency formatting
+- `src/hooks/useCartStore.ts`: Zustand cart persisted in browser storage
+
+The seed catalogue is prototype data. Product details, prices, availability and images are not verified live Arngren inventory. Replace the illustrative records with verified catalogue data before presenting this as a real shop.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+npm run build
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Checkout, payments, customer accounts, order management and inventory synchronisation are intentionally out of scope for this frontend prototype.
