@@ -1,46 +1,7 @@
 import Link from "next/link";
 import Menu from "./Menu";
-import Image from "next/image";
 import SearchBar from "./SearchBar";
-import dynamic from "next/dynamic";
-// import NavIcons from "./NavIcons";
-
-const NavIcons = dynamic(() => import("./NavIcons"), { ssr: false });
-
-const Navbar = () => {
-  return (
-    <div className="h-20 px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64 relative">
-      {/* MOBILE */}
-      <div className="h-full flex items-center justify-between md:hidden">
-        <Link href="/">
-          <div className="text-2xl tracking-wide">LAMA</div>
-        </Link>
-        <Menu />
-      </div>
-      {/* BIGGER SCREENS */}
-      <div className="hidden md:flex items-center justify-between gap-8 h-full">
-        {/* LEFT */}
-        <div className="w-1/3 xl:w-1/2 flex items-center gap-12">
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo.png" alt="" width={24} height={24} />
-            <div className="text-2xl tracking-wide">LAMA</div>
-          </Link>
-          <div className="hidden xl:flex gap-4">
-            <Link href="/">Homepage</Link>
-            <Link href="/">Shop</Link>
-            <Link href="/">Deals</Link>
-            <Link href="/">About</Link>
-            <Link href="/">Contact</Link>
-          </div>
-        </div>
-        {/* RIGHT */}
-        <div className="w-2/3 xl:w-1/2 flex items-center justify-between gap-8">
-          <SearchBar />
-          <NavIcons />
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default Navbar;
+import NavIcons from "./NavIcons";
+export default function Navbar() {
+ return <header className="sticky top-0 z-40 border-b bg-white/95 backdrop-blur"><div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 md:px-8"><div className="md:hidden"><Menu/></div><Link href="/" className="shrink-0 text-2xl font-black tracking-tight">ARNGREN<span className="text-orange-600">.</span></Link><nav className="hidden items-center gap-6 text-sm font-medium lg:flex"><Link href="/list">Shop all</Link><Link href="/list?cat=electric-vehicles">Electric vehicles</Link><Link href="/list?cat=electronics">Electronics</Link><Link href="/list?cat=tools-workshop">Tools</Link></nav><div className="hidden max-w-md flex-1 md:block"><SearchBar/></div><NavIcons/></div><div className="border-t px-4 py-2 md:hidden"><SearchBar/></div></header>;
+}
