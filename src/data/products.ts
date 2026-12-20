@@ -141,14 +141,4 @@ export const products: Product[] = [
     tags: ["star wars", "r2d2", "clock", "collectible"],
     createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-12-20T00:00:00.000Z",
   },
-  {
-    id: "home-001", slug: "robotic-lawn-mower", sku: "AR-HOME-001",
-    name: "Lawn mower", description: "A lawn mower is listed in Arngren's catalogue. Confirm the exact model and current price with the seller.",
-    categoryId: "home-garden", brand: "Arngren catalogue",
-    priceMinor: 399800, currency: "NOK", availability: "unverified", condition: "new",
-    images: [{ src: "/product.png", alt: "Lawn mower placeholder" }],
-    specifications: { "Product type": "Lawn mower", "Model": "Confirm with seller" },
-    tags: ["garden", "lawn mower"],
-    createdAt: "2026-01-01T00:00:00.000Z", updatedAt: "2026-12-20T00:00:00.000Z",
-  },
 ];
