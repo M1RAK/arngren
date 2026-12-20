@@ -1,70 +1,27 @@
-// "use client";
-
 import CategoryList from "@/components/CategoryList";
 import ProductList from "@/components/ProductList";
-import Skeleton from "@/components/Skeleton";
 import Slider from "@/components/Slider";
-import { WixClientContext } from "@/context/wixContext";
-import { useWixClient } from "@/hooks/useWixClient";
-import { wixClientServer } from "@/lib/wixClientServer";
-import { Suspense, useContext, useEffect } from "react";
+import { getFeaturedProducts, getNewArrivals } from "@/lib/catalog";
 
-const HomePage = async () => {
-
-  // TEST (FETCHING ON THE CLIENT COMPONENT)
-
-  // const wixClient = useWixClient()
-
-  // useEffect(() => {
-  //   const getProducts = async () => {
-  //     const res = await wixClient.products.queryProducts().find();
-
-  //     console.log(res)
-  //   };
-
-  //   getProducts();
-  // }, [wixClient]);
-  
-
-  // TEST (FETCHING ON THE SERVER COMPONENT)
-
-  // const wixClient = await wixClientServer();
-
-  // const res = await wixClient.products.queryProducts().find();
-
-  // console.log(res);
-
+export default function HomePage() {
   return (
-    <div className="">
+    <main>
       <Slider />
-      <div className="mt-24 px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64">
-        <h1 className="text-2xl">Featured Products</h1>
-        <Suspense fallback={<Skeleton />}>
-          <ProductList
-            categoryId={process.env.FEATURED_PRODUCTS_FEATURED_CATEGORY_ID!}
-            limit={4}
-          />
-        </Suspense>
-      </div>
-      <div className="mt-24">
-        <h1 className="text-2xl px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64 mb-12">
-          Categories
-        </h1>
-        <Suspense fallback={<Skeleton />}>
-          <CategoryList />
-        </Suspense>
-      </div>
-      <div className="mt-24 px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64">
-        <h1 className="text-2xl">New Products</h1>
-        <Suspense fallback={<Skeleton />}>
-          <ProductList
-            categoryId={process.env.FEATURED_PRODUCTS_NEW_CATEGORY_ID!}
-            limit={4}
-          />
-        </Suspense>
-      </div>
-    </div>
+      <section className="mx-auto mt-20 max-w-7xl px-4 md:px-8">
+        <div className="mb-8 flex items-end justify-between">
+          <div><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-600">Worth a closer look</p><h1 className="mt-2 text-3xl font-bold">Featured finds</h1></div>
+          <a href="/list" className="text-sm font-semibold underline underline-offset-4">Explore everything</a>
+        </div>
+        <ProductList products={getFeaturedProducts(4)} />
+      </section>
+      <section className="mt-24">
+        <div className="mx-auto mb-8 max-w-7xl px-4 md:px-8"><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-600">Browse the collection</p><h2 className="mt-2 text-3xl font-bold">A category for every curiosity</h2></div>
+        <CategoryList />
+      </section>
+      <section className="mx-auto mt-24 max-w-7xl px-4 md:px-8">
+        <div className="mb-8"><p className="text-sm font-semibold uppercase tracking-[.2em] text-orange-600">Fresh on the shelves</p><h2 className="mt-2 text-3xl font-bold">New arrivals</h2></div>
+        <ProductList products={getNewArrivals(4)} />
+      </section>
+    </main>
   );
-};
-
-export default HomePage;
+}
