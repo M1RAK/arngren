@@ -6,15 +6,24 @@ import ProductImages from "@/components/ProductImages";
 import ProductList from "@/components/ProductList";
 import ProductTabs from "@/components/ProductTabs";
 import { trustIcons } from "@/components/Icons";
-import { assurances } from "@/data/site";
+import { assurances, company, policies } from "@/data/site";
 import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
+import { shippingLabel } from "@/lib/shipping";
 
 export default function SinglePage({ params }: { params: { slug: string } }) {
   const product = getProductBySlug(params.slug);
   if (!product) notFound();
   const category = getCategories().find((c) => c.id === product.categoryId);
   const related = getRelatedProducts(product, 4);
+  const discontinued = product.availability === "discontinued";
+  const facts: [string, string][] = [
+    ...(product.itemNo ? ([["Item no.", product.itemNo]] as [string, string][]) : []),
+    ...(product.ageRange ? ([["Age", product.ageRange]] as [string, string][]) : []),
+    ...(product.roadLegal ? ([["Road use", "Approved for public roads"]] as [string, string][]) : []),
+    ...(product.licence ? ([["Licence / minimum age", product.licence]] as [string, string][]) : []),
+    ["Shipping", shippingLabel(product)],
+  ];
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 md:px-8">
@@ -32,17 +41,43 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
             {product.subtitle && <p className="mt-2 text-ink/70">{product.subtitle}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <p className="text-3xl font-extrabold">{formatMoney(product.priceMinor, product.currency)}</p>
+            <p className="text-3xl font-extrabold">
+              {product.priceFrom && <span className="mr-2 text-base font-medium text-ink/60">From</span>}
+              {formatMoney(product.priceMinor, product.currency)}
+            </p>
             <AvailabilityBadge availability={product.availability} />
             {product.compareAtPriceMinor && (
-              <p className="text-sm text-ink/40 line-through">{formatMoney(product.compareAtPriceMinor, product.currency)}</p>
+              <p className="text-sm text-ink/50">
+                Guide price <span className="line-through">{formatMoney(product.compareAtPriceMinor, product.currency)}</span>
+              </p>
             )}
           </div>
-          <Add
-            productId={product.id}
-            stockNumber={product.stockQuantity ?? (product.availability === "in_stock" ? 99 : 0)}
-            availabilityVerified={product.availability !== "unverified"}
-          />
+
+          {discontinued ? (
+            <div className="rounded-2xl border border-line bg-white p-5 text-sm">
+              <p className="font-semibold">This product is discontinued.</p>
+              <p className="mt-1 text-ink/70">Arngren may have a replacement. Ask before you order.</p>
+              <a href={`mailto:${company.email}?subject=${encodeURIComponent(`Replacement for ${product.name}`)}`} className="mt-3 inline-block rounded-xl bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand-dark">
+                Ask about replacements
+              </a>
+            </div>
+          ) : (
+            <Add
+              productId={product.id}
+              maxQuantity={product.stockQuantity ?? (product.availability === "out_of_stock" ? 0 : 99)}
+              confirmOnOrder={product.availability === "unverified"}
+            />
+          )}
+
+          <dl className="grid gap-x-6 gap-y-2 rounded-2xl border border-line bg-white p-4 text-sm sm:grid-cols-2">
+            {facts.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-3 sm:block">
+                <dt className="text-ink/60">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
           <div className="grid grid-cols-3 gap-3 rounded-2xl border border-line bg-white p-4 text-xs">
             {assurances.map((a) => {
               const Icon = trustIcons[a.icon];
@@ -57,10 +92,16 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
               );
             })}
           </div>
+          {product.sourceUrl && (
+            <a href={product.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-ink/50 underline underline-offset-4 hover:text-brand">
+              View original listing on arngren.net
+            </a>
+          )}
         </div>
       </div>
 
       <ProductTabs description={product.description} specifications={product.specifications} sku={product.sku} />
+      <p className="mt-2 text-xs text-ink/50">{policies.stockNotice}</p>
 
       {related.length > 0 && (
         <section className="mt-16">

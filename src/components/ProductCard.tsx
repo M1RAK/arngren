@@ -23,7 +23,7 @@ export default function ProductCard({
   const toggle = useWishlistStore((s) => s.toggle);
   const [added, setAdded] = useState(false);
 
-  const purchasable = product.availability === "in_stock" || product.availability === "low_stock";
+  const purchasable = product.availability !== "out_of_stock" && product.availability !== "discontinued";
   const isList = layout === "list";
   const buttonCls =
     "flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60";
@@ -62,7 +62,7 @@ export default function ProductCard({
             <HeartIcon className="h-5 w-5" fill={wishlistHydrated && liked ? "#ea6a1a" : "none"} stroke={wishlistHydrated && liked ? "#ea6a1a" : "currentColor"} />
           </button>
         </div>
-        <p className="mt-1 text-lg font-extrabold">{formatMoney(product.priceMinor, product.currency)}</p>
+        <p className="mt-1 text-lg font-extrabold">{product.priceFrom && <span className="mr-1 text-xs font-medium text-ink/60">From</span>}{formatMoney(product.priceMinor, product.currency)}</p>
         <div className="mt-3 pt-1 sm:mt-auto">
           {purchasable ? (
             <button

@@ -5,7 +5,8 @@ const map: Record<ProductAvailability, { label: string; cls: string }> = {
   low_stock: { label: "Low stock", cls: "bg-amber-100 text-amber-800" },
   preorder: { label: "Preorder", cls: "bg-blue-100 text-blue-800" },
   out_of_stock: { label: "Sold out", cls: "bg-red-100 text-red-700" },
-  unverified: { label: "Check availability", cls: "bg-stone-200 text-stone-700" },
+  unverified: { label: "Confirmed on order", cls: "bg-stone-200 text-stone-700" },
+  discontinued: { label: "Discontinued", cls: "bg-red-100 text-red-700" },
 };
 
 export default function AvailabilityBadge({

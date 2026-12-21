@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import FilterSidebar from "@/components/FilterSidebar";
 import ProductList from "@/components/ProductList";
 import SortBar from "@/components/SortBar";
-import { getCategories, queryProducts } from "@/lib/catalog";
+import { getCategories, getProductTypes, queryProducts } from "@/lib/catalog";
 
-type Search = { cat?: string; name?: string; min?: string; max?: string; sort?: string; page?: string; view?: string };
+type Search = { cat?: string; type?: string; name?: string; min?: string; max?: string; sort?: string; page?: string; view?: string };
 
 export default function ListPage({ searchParams }: { searchParams: Search }) {
   const categories = getCategories();
@@ -16,6 +16,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
       : "featured";
   const page = queryProducts({
     category: category?.id,
+    type: searchParams.type,
     search: searchParams.name,
     minPrice: searchParams.min && Number.isFinite(Number(searchParams.min)) ? Number(searchParams.min) * 100 : undefined,
     maxPrice: searchParams.max && Number.isFinite(Number(searchParams.max)) ? Number(searchParams.max) * 100 : undefined,
@@ -53,7 +54,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
       <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
         <div className="hidden lg:block">
           <Suspense fallback={null}>
-            <FilterSidebar categories={categories} />
+            <FilterSidebar categories={categories} types={getProductTypes(category?.id)} />
           </Suspense>
         </div>
         <div>

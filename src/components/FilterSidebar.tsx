@@ -3,10 +3,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 
 type Cat = { slug: string; name: string; productCount?: number };
 
-export default function FilterSidebar({ categories }: { categories: Cat[] }) {
+type TypeOpt = { name: string; count: number };
+
+export default function FilterSidebar({ categories, types = [] }: { categories: Cat[]; types?: TypeOpt[] }) {
   const router = useRouter();
   const search = useSearchParams();
   const active = search.get("cat");
+  const activeType = search.get("type");
 
   const update = (mutate: (p: URLSearchParams) => void) => {
     const params = new URLSearchParams(search.toString());
@@ -44,13 +47,35 @@ export default function FilterSidebar({ categories }: { categories: Cat[] }) {
           ))}
         </ul>
       </div>
+      {types.length > 0 && (
+        <div>
+          <h2 className="mb-4 font-bold">Product type</h2>
+          <ul className="space-y-3">
+            {types.map((t) => (
+              <li key={t.name}>
+                <label className="flex cursor-pointer items-center gap-3">
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 rounded accent-brand"
+                    checked={activeType === t.name}
+                    onChange={(e) => update((p) => (e.target.checked ? p.set("type", t.name) : p.delete("type")))}
+                  />
+                  <span>
+                    {t.name} <span className="text-ink/50">({t.count})</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div>
         <h2 className="mb-4 font-bold">Price range (NOK)</h2>
         <div className="grid grid-cols-2 gap-3">
           <input aria-label="Minimum price in NOK" type="number" min="0" placeholder="0" defaultValue={search.get("min") || ""} onBlur={(e) => setPrice("min", e.target.value)} className={input} />
           <input aria-label="Maximum price in NOK" type="number" min="0" placeholder="Any" defaultValue={search.get("max") || ""} onBlur={(e) => setPrice("max", e.target.value)} className={input} />
         </div>
-        {(search.has("min") || search.has("max") || active) && (
+        {(search.has("min") || search.has("max") || active || activeType) && (
           <button onClick={() => router.push("/list")} className="mt-4 text-brand underline underline-offset-4">
             Clear filters
           </button>

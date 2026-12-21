@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <h2 className="font-semibold">Prototype notice</h2>
           <p className="mt-4 text-sm leading-6 text-white/60">
-            This is an independent frontend redesign concept. Product information, stock and prices shown here are illustrative and are not live offers.
+            This is an independent frontend redesign concept. Product information and prices were copied from arngren.net on 20 Dec 2026 and may be out of date. Orders are not processed through this prototype.
           </p>
         </div>
       </div>

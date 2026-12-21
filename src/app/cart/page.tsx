@@ -1,26 +1,27 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { CartIcon, ArrowRightIcon, LockIcon, TrashIcon } from "@/components/Icons";
+import { CartIcon, ArrowRightIcon, TrashIcon } from "@/components/Icons";
+import { policies } from "@/data/site";
 import { useCartStore } from "@/hooks/useCartStore";
 import { getProductById } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
+import { estimateShipping } from "@/lib/shipping";
 
 export default function CartPage() {
   const items = useCartStore((s) => s.items);
   const hydrated = useCartStore((s) => s.hydrated);
   const remove = useCartStore((s) => s.removeItem);
   const setQuantity = useCartStore((s) => s.setQuantity);
-  const [code, setCode] = useState("");
-  const [codeMessage, setCodeMessage] = useState("");
 
   const lines = items.flatMap((line) => {
     const product = getProductById(line.productId);
     return product ? [{ product, quantity: line.quantity }] : [];
   });
-  const total = lines.reduce((sum, l) => sum + l.product.priceMinor * l.quantity, 0);
+  const subtotal = lines.reduce((sum, l) => sum + l.product.priceMinor * l.quantity, 0);
   const count = lines.reduce((sum, l) => sum + l.quantity, 0);
+  const shipping = estimateShipping(lines);
+  const hasFrom = lines.some((l) => l.product.priceFrom);
 
   if (!hydrated) return <main className="mx-auto min-h-[55vh] max-w-6xl px-4 py-10 md:px-8" />;
 
@@ -50,7 +51,8 @@ export default function CartPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/${product.slug}`} className="font-semibold hover:text-brand">{product.name}</Link>
-                  <p className="mt-1 text-sm text-ink/60">{formatMoney(product.priceMinor, product.currency)}</p>
+                  <p className="mt-1 text-sm text-ink/60">{product.priceFrom ? "From " : ""}{formatMoney(product.priceMinor, product.currency)}{product.itemNo ? ` · Item ${product.itemNo}` : ""}</p>
+                  {product.licence && <p className="mt-1 text-xs text-amber-700">Licence / age: {product.licence}</p>}
                 </div>
                 <div className="flex items-center rounded-lg border border-line">
                   <button aria-label={`Decrease quantity of ${product.name}`} disabled={quantity <= 1} onClick={() => setQuantity(product.id, quantity - 1)} className="px-3 py-2 disabled:opacity-30">−</button>
@@ -63,33 +65,27 @@ export default function CartPage() {
                 </button>
               </div>
             ))}
-
-            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-white p-4">
-              <span className="font-semibold">Have a promo code?</span>
-              <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Enter code" aria-label="Promo code" className="min-w-0 flex-1 rounded-lg border border-line bg-cream px-3 py-2 text-sm" />
-              <button
-                onClick={() => setCodeMessage(code.trim() ? "That code isn’t valid." : "")}
-                className="rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
-              >
-                Apply
-              </button>
-              {codeMessage && <p className="w-full text-sm text-red-600">{codeMessage}</p>}
-            </div>
+            <p className="rounded-2xl border border-line bg-white p-4 text-sm text-ink/70">{policies.stockNotice}</p>
           </div>
 
           <aside className="h-fit rounded-2xl border border-line bg-white p-6 shadow-card">
             <h2 className="text-lg font-extrabold">Order summary</h2>
             <dl className="mt-5 space-y-3 text-sm">
-              <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatMoney(total)}</dd></div>
-              <div className="flex justify-between"><dt>Shipping</dt><dd className="text-ink/60">Chosen at checkout</dd></div>
-              <div className="flex justify-between border-t border-line pt-4 text-lg font-extrabold"><dt>Total</dt><dd>{formatMoney(total)}</dd></div>
+              <div className="flex justify-between"><dt>Subtotal{hasFrom ? " (from prices)" : ""}</dt><dd>{formatMoney(subtotal)}</dd></div>
+              <div className="flex justify-between gap-4">
+                <dt>Shipping</dt>
+                <dd className="text-right">{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor) : <span className="text-ink/60">Quoted by Arngren</span>}</dd>
+              </div>
+              <div className="flex justify-between border-t border-line pt-4 text-lg font-extrabold">
+                <dt>Total</dt>
+                <dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor) : `${formatMoney(subtotal)} + shipping`}</dd>
+              </div>
             </dl>
+            {shipping.kind === "quote" && <p className="mt-3 text-xs text-ink/60">Large items ship at an individual price. Arngren replies with the final total.</p>}
             <Link href="/checkout" className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-brand py-3 font-semibold text-white shadow-card hover:bg-brand-dark">
-              Proceed to checkout <ArrowRightIcon className="h-4 w-4" />
+              Continue to order <ArrowRightIcon className="h-4 w-4" />
             </Link>
-            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-ink/60">
-              <LockIcon className="h-4 w-4" /> Secure and encrypted checkout
-            </p>
+            <p className="mt-4 text-center text-xs text-ink/60">You pay by bank transfer or Vipps after Arngren confirms your order.</p>
           </aside>
         </div>
       )}
