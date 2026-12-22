@@ -165,8 +165,8 @@ export default function CheckoutPage() {
           </ul>
           <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
             <div className="flex justify-between"><dt>{t("subtotal")}</dt><dd>{formatMoney(subtotal,"NOK",locale)}</dd></div>
-            <div className="flex justify-between"><dt>{t("shipping")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor) : "To be quoted"}</dd></div>
-            <div className="flex justify-between pt-2 text-lg font-extrabold"><dt>{t("total")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor) : "TBC"}</dd></div>
+            <div className="flex justify-between"><dt>{t("shipping")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor,"NOK",locale) : t("toBeQuoted")}</dd></div>
+            <div className="flex justify-between pt-2 text-lg font-extrabold"><dt>{t("total")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : (locale === "nb" ? "Avklares" : "TBC")}</dd></div>
           </dl>
         </aside>
       </div>
