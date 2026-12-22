@@ -2,7 +2,6 @@
 import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { CartIcon, ArrowRightIcon, TrashIcon } from "@/components/Icons";
-import { policies } from "@/data/site";
 import { useCartStore } from "@/hooks/useCartStore";
 import { getProductById } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
@@ -55,16 +54,16 @@ export default function CartPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/${product.slug}`} className="font-semibold hover:text-brand">{product.name}</Link>
-                  <p className="mt-1 text-sm text-ink/60">{product.priceFrom ? "From " : ""}{formatMoney(product.priceMinor, product.currency, locale)}{product.itemNo ? ` · Item ${product.itemNo}` : ""}</p>
-                  {product.licence && <p className="mt-1 text-xs text-amber-700">Licence / age: {product.licence}</p>}
+                  <p className="mt-1 text-sm text-ink/60">{product.priceFrom ? `${t("from")} ` : ""}{formatMoney(product.priceMinor, product.currency, locale)}{product.itemNo ? ` · ${t("itemNo")} ${product.itemNo}` : ""}</p>
+                  {product.licence && <p className="mt-1 text-xs text-amber-700">{t("licence")}: {product.licence}</p>}
                 </div>
                 <div className="flex items-center rounded-lg border border-line">
-                  <button aria-label={`Decrease quantity of ${product.name}`} disabled={quantity <= 1} onClick={() => setQuantity(product.id, quantity - 1)} className="px-3 py-2 disabled:opacity-30">−</button>
+                  <button aria-label={`${locale === "nb" ? "Reduser antall" : "Decrease quantity of"} ${product.name}`} disabled={quantity <= 1} onClick={() => setQuantity(product.id, quantity - 1)} className="px-3 py-2 disabled:opacity-30">−</button>
                   <span className="min-w-6 text-center text-sm">{quantity}</span>
-                  <button aria-label={`Increase quantity of ${product.name}`} disabled={quantity >= (product.stockQuantity ?? 99)} onClick={() => setQuantity(product.id, quantity + 1)} className="px-3 py-2 disabled:opacity-30">+</button>
+                  <button aria-label={`${locale === "nb" ? "Øk antall" : "Increase quantity of"} ${product.name}`} disabled={quantity >= (product.stockQuantity ?? 99)} onClick={() => setQuantity(product.id, quantity + 1)} className="px-3 py-2 disabled:opacity-30">+</button>
                 </div>
                 <strong className="hidden w-28 text-right text-sm sm:block">{formatMoney(product.priceMinor * quantity, product.currency, locale)}</strong>
-                <button aria-label={`Remove ${product.name}`} onClick={() => remove(product.id)} className="text-ink/50 hover:text-red-600">
+                <button aria-label={`${t("remove")} ${product.name}`} onClick={() => remove(product.id)} className="text-ink/50 hover:text-red-600">
                   <TrashIcon className="h-5 w-5" />
                 </button>
               </div>
@@ -73,7 +72,7 @@ export default function CartPage() {
           </div>
 
           <aside className="h-fit rounded-2xl border border-line bg-white p-6 shadow-card">
-            <h2 className="text-lg font-extrabold">Order summary</h2>
+            <h2 className="text-lg font-extrabold">{t("orderSummary")}</h2>
             <dl className="mt-5 space-y-3 text-sm">
               <div className="flex justify-between"><dt>{t("subtotal")}{hasFrom ? " (from prices)" : ""}</dt><dd>{formatMoney(subtotal,"NOK",locale)}</dd></div>
               <div className="flex justify-between gap-4">
@@ -82,7 +81,7 @@ export default function CartPage() {
               </div>
               <div className="flex justify-between border-t border-line pt-4 text-lg font-extrabold">
                 <dt>{t("total")}</dt>
-                <dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal)} + {t("shipping")}`}</dd>
+                <dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal,"NOK",locale)} + ${t("shipping")}`}</dd>
               </div>
             </dl>
             {shipping.kind === "quote" && <p className="mt-3 text-xs text-ink/60">{t("largeItems")}</p>}
