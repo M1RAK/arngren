@@ -15,7 +15,7 @@ export default function TrustBar() {
               <Icon className="h-8 w-8" />
               <div>
                 <p className="font-bold">{item.icon === "truck" ? t("trustDelivery") : item.icon === "shield" ? t("trustWarranty") : t("realPeople")}</p>
-                <p className="text-sm text-ink/70">{(item.icon === "truck" ? t("afterPaymentShort") : item.icon === "shield" ? t("onAllGoods") : item.text)}</p>
+                <p className="text-sm text-ink/70">{(item.icon === "truck" ? t("afterPaymentShort") : item.icon === "shield" ? t("onAllGoods") : t("callHours"))}</p>
               </div>
             </div>
           );
