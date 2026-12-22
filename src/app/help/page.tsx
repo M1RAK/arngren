@@ -18,8 +18,8 @@ export default function HelpPage() {
         ))}
       </dl>
       <p className="mt-8 text-sm text-ink/80">
-        {company.name}, {company.address}. Phone {company.phone} ({company.phoneHours}), mobile/SMS {company.mobile},{" "}
-        <a className="text-brand underline" href={`mailto:${company.email}`}>{company.email}</a>. Org. no. {company.orgNo}.
+        {company.name}, {company.address}. {locale === "nb" ? "Telefon" : "Phone"} {company.phone} ({locale === "nb" ? "Man–fre" : "Mon–Fri"} 09–17), {locale === "nb" ? "mobil/SMS" : "mobile/SMS"} {company.mobile},{" "}
+        <a className="text-brand underline" href={`mailto:${company.email}`}>{company.email}</a>. {locale === "nb" ? "Org.nr." : "Org. no."} {company.orgNo}.
       </p>
       <Link href="/list" className="mt-8 inline-block rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white">{translate(locale, "browseProducts")}</Link>
     </main>
