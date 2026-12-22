@@ -208,4 +208,5 @@ Object.assign(messages.en, {
   "sendEmailDelivery":"Send your order by email (next step). Delivery:","of":"of","priceFrom":"From",
   "continueOrder":"Continue to order","nothingToOrder":"You have no items to order yet"
 });
-\nexport const translate = (locale: Locale, key: string): string => messages[locale][key] ?? messages.en[key] ?? messages.nb[key] ?? key;
+
+export const translate = (locale: Locale, key: string): string => messages[locale][key] ?? messages.en[key] ?? messages.nb[key] ?? key;
