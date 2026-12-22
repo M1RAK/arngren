@@ -67,7 +67,7 @@ export default function ProductCard({
             <HeartIcon className="h-5 w-5" fill={wishlistHydrated && liked ? "#ea6a1a" : "none"} stroke={wishlistHydrated && liked ? "#ea6a1a" : "currentColor"} />
           </button>
         </div>
-        <p className="mt-1 whitespace-nowrap text-lg font-extrabold">{product.priceFrom && <span className="mr-1 text-xs font-medium text-ink/60">From</span>}{formatMoney(product.priceMinor, product.currency)}</p>
+        <p className="mt-1 whitespace-nowrap text-lg font-extrabold">{product.priceFrom && <span className="mr-1 text-xs font-medium text-ink/60">{t("from")}</span>}{formatMoney(product.priceMinor, product.currency, locale)}</p>
         <div className="mt-3 pt-1 sm:mt-auto">
           {purchasable ? (
             <button
