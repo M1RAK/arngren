@@ -3,15 +3,6 @@ import { company, policies } from "@/data/site";
 import { headers } from "next/headers";
 import { translate } from "@/i18n/messages";
 
-const rows: [string, string][] = [
-  ["Delivery", policies.delivery],
-  ["Shipping cost", "NOK 199 standard, or the price shown on the product. Large items are quoted individually."],
-  ["Warranty", policies.warranty],
-  ["Returns", policies.returns],
-  ["Old electronics", policies.takeBack],
-  ["RC & hobby", policies.ageNotice],
-];
-
 export default function HelpPage() {
   const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
   const rows: [string,string][] = locale === "nb" ? [["Levering",translate(locale,"deliveryPolicy")],["Fraktkostnad",translate(locale,"shippingCostPolicy")],["Garanti",translate(locale,"warrantyPolicy")],["Retur",translate(locale,"returnsPolicy")],["Gamle elektriske produkter",translate(locale,"takeBackPolicy")],["RC og hobby",translate(locale,"agePolicy")]] : [["Delivery",policies.delivery],["Shipping cost",translate(locale,"shippingCostPolicy")],["Warranty",policies.warranty],["Returns",policies.returns],["Old electronics",policies.takeBack],["RC & hobby",policies.ageNotice]];
