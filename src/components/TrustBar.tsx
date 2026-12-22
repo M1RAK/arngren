@@ -1,3 +1,4 @@
+"use client";
 import { trustItems } from "@/data/site";
 import { trustIcons } from "./Icons";
 import { useT } from "@/i18n/LocaleProvider";
