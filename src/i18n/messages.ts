@@ -131,7 +131,7 @@ nb:Object.fromEntries([
   ["originalCondition","Original stand"],
   ["afterPaymentShort","2–5 dager etter betaling"],
   ["paymentNote","Betaling skjer via bankoverføring eller Vipps etter at Arngren har bekreftet bestillingen."]
-] as [string,string][],
+] as [string,string][]),
 en:{language:"Language"}
 };
 Object.assign(messages.nb, {"decreaseQty":"Reduser antall","increaseQty":"Øk antall","minPrice":"Minstepris i NOK","maxPrice":"Makspris i NOK","anyPrice":"Valgfritt","chooseSlide":"Velg lysbilde","showSlide":"Vis lysbilde","confirmOnOrder":"Arngren bekrefter pris og tilgjengelighet når bestillingen behandles. Du betaler ikke på nett.","openCart":"Åpne handlekurven","prototypeFooter":"Uavhengig redesignkonsept.","callHours":"Ring man–fre 09–17","itemNo":"Varenr.","age":"Alder","roadUse":"Godkjent for offentlig vei","licence":"Førerkort / minstealder","shipping":"Frakt","discontinuedHelp":"Arngren kan ha et erstatningsprodukt. Spør før du bestiller.","totalIs":"Totalsummen er","largeCart":"Handlekurven inneholder store varer, så frakten må beregnes.","sendFirst":"Send bestillingen først","paymentDetails":"(betalingsinformasjon sendes når bestillingen er bekreftet)","sendEmailDelivery":"Send bestillingen på e-post (neste steg). Levering:","of":"av","priceFrom":"Fra"});
