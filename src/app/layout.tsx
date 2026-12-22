@@ -21,10 +21,12 @@ const display = Space_Grotesk({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Arngren | Discover something different",
-  description: "Electric vehicles, gadgets, robots and curiosities, all in one place.",
-};
+export function generateMetadata(): Metadata {
+  const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
+  return locale === "nb"
+    ? { title: "Arngren | Oppdag noe annerledes", description: "Elektriske kjøretøy, dingser, roboter og kuriositeter, samlet på ett sted." }
+    : { title: "Arngren | Discover something different", description: "Electric vehicles, gadgets, robots and curiosities, all in one place." };
+}
 
 export default function RootLayout({
   children,
@@ -35,7 +37,7 @@ export default function RootLayout({
       <body>
         <LocaleProvider locale={locale}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
-          Skip to content
+          {locale === "nb" ? "Hopp til innhold" : "Skip to content"}
         </a>
         <Navbar />
         <div id="main">{children}</div>
