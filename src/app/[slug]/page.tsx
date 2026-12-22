@@ -106,7 +106,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
       </div>
 
       <ProductTabs description={product.description} specifications={product.specifications} sku={product.sku} />
-      <p className="mt-2 text-xs text-ink/50">{policies.stockNotice}</p>
+      <p className="mt-2 text-xs text-ink/50">{translate(locale, "stockNotice")}</p>
 
       {related.length > 0 && (
         <section className="mt-16">
