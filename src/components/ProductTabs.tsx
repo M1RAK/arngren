@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useT } from "@/i18n/LocaleProvider";
 
 const tabs = ["Description", "Specifications", "Reviews"] as const;
 
@@ -12,6 +13,7 @@ export default function ProductTabs({
   specifications: Record<string, string>;
   sku: string;
 }) {
+  const tr = useT();
   const [tab, setTab] = useState<(typeof tabs)[number]>("Description");
   return (
     <div className="mt-10">
@@ -24,7 +26,7 @@ export default function ProductTabs({
             onClick={() => setTab(t)}
             className={`rounded-t-lg px-5 py-3 text-sm font-semibold ${tab === t ? "border-b-2 border-brand bg-white text-ink" : "text-ink/60"}`}
           >
-            {t}
+            {t === "Description" ? tr("description") : t === "Specifications" ? tr("specifications") : tr("reviews")}
           </button>
         ))}
       </div>
@@ -43,7 +45,7 @@ export default function ProductTabs({
             <p className="mt-4 text-xs text-ink/50">SKU: {sku}</p>
           </>
         )}
-        {tab === "Reviews" && <p className="text-ink/60">No reviews yet.</p>}
+        {tab === "Reviews" && <p className="text-ink/60">{tr("noReviews")}</p>}
       </div>
     </div>
   );
