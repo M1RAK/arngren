@@ -23,11 +23,11 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   const related = getRelatedProducts(product, 4);
   const discontinued = product.availability === "discontinued";
   const facts: [string, string][] = [
-    ...(product.itemNo ? ([["Item no.", product.itemNo]] as [string, string][]) : []),
-    ...(product.ageRange ? ([["Age", product.ageRange]] as [string, string][]) : []),
-    ...(product.roadLegal ? ([["Road use", "Approved for public roads"]] as [string, string][]) : []),
-    ...(product.licence ? ([["Licence / minimum age", product.licence]] as [string, string][]) : []),
-    ["Shipping", shippingLabel(product)],
+    ...(product.itemNo ? ([[translate(locale, "itemNo"), product.itemNo]] as [string, string][]) : []),
+    ...(product.ageRange ? ([[translate(locale, "age"), product.ageRange]] as [string, string][]) : []),
+    ...(product.roadLegal ? ([[translate(locale, "roadUse"), translate(locale, "roadUse")]] as [string, string][]) : []),
+    ...(product.licence ? ([[translate(locale, "licence"), product.licence]] as [string, string][]) : []),
+    [translate(locale, "shipping"), shippingLabel(product)],
   ];
 
   return (
@@ -61,7 +61,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
           {discontinued ? (
             <div className="rounded-2xl border border-line bg-white p-5 text-sm">
               <p className="font-semibold">{translate(locale, "discontinuedCopy")}</p>
-              <p className="mt-1 text-ink/70">Arngren may have a replacement. Ask before you order.</p>
+              <p className="mt-1 text-ink/70">{translate(locale, "discontinuedHelp")}</p>
               <a href={`mailto:${company.email}?subject=${encodeURIComponent(`Replacement for ${product.name}`)}`} className="mt-3 inline-block rounded-xl bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand-dark">
                 {translate(locale, "askReplacement")}
               </a>
