@@ -48,12 +48,12 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
           <div className="flex flex-wrap items-center gap-4">
             <p className="text-3xl font-extrabold">
               {product.priceFrom && <span className="mr-2 text-base font-medium text-ink/60">{translate(locale, "from")}</span>}
-              {formatMoney(product.priceMinor, product.currency)}
+              {formatMoney(product.priceMinor, product.currency, locale)}
             </p>
             <AvailabilityBadge availability={product.availability} />
             {product.compareAtPriceMinor && (
               <p className="text-sm text-ink/50">
-                {translate(locale, "guidePrice")} <span className="line-through">{formatMoney(product.compareAtPriceMinor, product.currency)}</span>
+                {translate(locale, "guidePrice")} <span className="line-through">{formatMoney(product.compareAtPriceMinor, product.currency, locale)}</span>
               </p>
             )}
           </div>
