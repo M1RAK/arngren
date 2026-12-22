@@ -1,3 +1,4 @@
+"use client";
 import type { Product } from "@/types/catalog";
 import ProductCard from "./ProductCard";
 import { useT } from "@/i18n/LocaleProvider";
