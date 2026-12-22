@@ -68,7 +68,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
       <div className="mt-8 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
         <div className="hidden lg:sticky lg:top-36 lg:block lg:self-start">
           <Suspense fallback={null}>
-            <FilterSidebar categories={categories} types={getProductTypes(category?.id)} />
+            <FilterSidebar categories={categories} types={types} />
           </Suspense>
         </div>
         <div className="min-w-0">
