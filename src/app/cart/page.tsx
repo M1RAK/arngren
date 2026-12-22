@@ -55,7 +55,7 @@ export default function CartPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/${product.slug}`} className="font-semibold hover:text-brand">{product.name}</Link>
-                  <p className="mt-1 text-sm text-ink/60">{product.priceFrom ? "From " : ""}{formatMoney(product.priceMinor, product.currency)}{product.itemNo ? ` · Item ${product.itemNo}` : ""}</p>
+                  <p className="mt-1 text-sm text-ink/60">{product.priceFrom ? "From " : ""}{formatMoney(product.priceMinor, product.currency, locale)}{product.itemNo ? ` · Item ${product.itemNo}` : ""}</p>
                   {product.licence && <p className="mt-1 text-xs text-amber-700">Licence / age: {product.licence}</p>}
                 </div>
                 <div className="flex items-center rounded-lg border border-line">
@@ -63,7 +63,7 @@ export default function CartPage() {
                   <span className="min-w-6 text-center text-sm">{quantity}</span>
                   <button aria-label={`Increase quantity of ${product.name}`} disabled={quantity >= (product.stockQuantity ?? 99)} onClick={() => setQuantity(product.id, quantity + 1)} className="px-3 py-2 disabled:opacity-30">+</button>
                 </div>
-                <strong className="hidden w-28 text-right text-sm sm:block">{formatMoney(product.priceMinor * quantity, product.currency)}</strong>
+                <strong className="hidden w-28 text-right text-sm sm:block">{formatMoney(product.priceMinor * quantity, product.currency, locale)}</strong>
                 <button aria-label={`Remove ${product.name}`} onClick={() => remove(product.id)} className="text-ink/50 hover:text-red-600">
                   <TrashIcon className="h-5 w-5" />
                 </button>
@@ -75,14 +75,14 @@ export default function CartPage() {
           <aside className="h-fit rounded-2xl border border-line bg-white p-6 shadow-card">
             <h2 className="text-lg font-extrabold">Order summary</h2>
             <dl className="mt-5 space-y-3 text-sm">
-              <div className="flex justify-between"><dt>{t("subtotal")}{hasFrom ? " (from prices)" : ""}</dt><dd>{formatMoney(subtotal)}</dd></div>
+              <div className="flex justify-between"><dt>{t("subtotal")}{hasFrom ? " (from prices)" : ""}</dt><dd>{formatMoney(subtotal,"NOK",locale)}</dd></div>
               <div className="flex justify-between gap-4">
                 <dt>{t("shipping")}</dt>
-                <dd className="text-right">{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor) : <span className="text-ink/60">{t("quotedByArngren")}</span>}</dd>
+                <dd className="text-right">{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor,"NOK",locale) : <span className="text-ink/60">{t("quotedByArngren")}</span>}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-4 text-lg font-extrabold">
                 <dt>{t("total")}</dt>
-                <dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor) : `${formatMoney(subtotal)} + {t("shipping")}`}</dd>
+                <dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal)} + {t("shipping")}`}</dd>
               </div>
             </dl>
             {shipping.kind === "quote" && <p className="mt-3 text-xs text-ink/60">{t("largeItems")}</p>}
