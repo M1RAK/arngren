@@ -51,7 +51,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
         <div className="absolute inset-y-0 right-0 w-2/5 skew-x-[-14deg] bg-gradient-to-l from-brand to-brand/0 opacity-90" />
         <div className="relative">
           <h1 className="text-3xl font-extrabold md:text-5xl">{title}</h1>
-          <p className="mt-3 max-w-md text-white/80">{category?.description || "Smart choices. Great value."}</p>
+          <p className="mt-3 max-w-md text-white/80">{category?.description || translate(locale, "smartChoices")}</p>
         </div>
       </section>
 
@@ -81,7 +81,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
           {page.totalPages > 1 && (
             <div className="mt-10 flex items-center justify-center gap-4">
               <a aria-disabled={page.page <= 1} className={pill} href={pageHref(page.page - 1)}>{translate(locale, "previous")}</a>
-              <span className="text-sm text-ink/60">{translate(locale, "page")} {page.page} of {page.totalPages}</span>
+              <span className="text-sm text-ink/60">{translate(locale, "page")} {page.page} {translate(locale, "of")} {page.totalPages}</span>
               <a aria-disabled={page.page >= page.totalPages} className={pill} href={pageHref(page.page + 1)}>{translate(locale, "next")}</a>
             </div>
           )}
