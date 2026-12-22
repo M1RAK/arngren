@@ -4,7 +4,7 @@ import { useT } from "@/i18n/LocaleProvider";
 
 type Cat = { slug: string; name: string; productCount?: number };
 
-type TypeOpt = { name: string; count: number };
+type TypeOpt = { name: string; count: number; label?: string };
 
 export default function FilterSidebar({ categories, types = [] }: { categories: Cat[]; types?: TypeOpt[] }) {
   const router = useRouter();
@@ -63,7 +63,7 @@ export default function FilterSidebar({ categories, types = [] }: { categories: 
                     onChange={(e) => update((p) => (e.target.checked ? p.set("type", t.name) : p.delete("type")))}
                   />
                   <span>
-                    {t.name} <span className="text-ink/50">({t.count})</span>
+                    {t.label ?? t.name} <span className="text-ink/50">({t.count})</span>
                   </span>
                 </label>
               </li>
