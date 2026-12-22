@@ -1,6 +1,7 @@
 import { categories } from "@/data/categories";
 import { products } from "@/data/products";
 import type { Category, Product, ProductPage, ProductQuery } from "@/types/catalog";
+import { localizeProduct } from "@/i18n/catalog";
 
 const DEFAULT_PAGE_SIZE = 12;
 
@@ -56,9 +57,10 @@ export function queryProducts(query: ProductQuery = {}): ProductPage {
   let result = (query.includeDiscontinued ? products : browsable()).filter((product) => {
     const categoryMatches = !query.category || query.category === "all" || product.categoryId === query.category;
     const typeMatches = !query.type || product.productType === query.type;
+    const localized = search ? localizeProduct(product, "nb") : product;
     const searchMatches =
       !search ||
-      [product.name, product.subtitle, product.description, product.brand, product.sku, product.itemNo, ...product.tags]
+      [product.name, product.subtitle, product.description, localized.name, localized.subtitle, localized.description, product.brand, product.sku, product.itemNo, ...product.tags]
         .filter(Boolean)
         .some((value) => value!.toLocaleLowerCase().includes(search));
     const minMatches = query.minPrice === undefined || product.priceMinor >= query.minPrice;
