@@ -206,7 +206,6 @@ Object.assign(messages.en, {
   "largeCart":"Your cart contains large items, so shipping must be calculated.",
   "sendFirst":"Send the order first","paymentDetails":"(payment details are sent when the order is confirmed)",
   "sendEmailDelivery":"Send your order by email (next step). Delivery:","of":"of","priceFrom":"From",
-  "continueOrder":"Continue to order","nothingToOrder":"You have no items to order yet",
-  "quotedByArngren":"Quoted by Arngren"
+  "continueOrder":"Continue to order","nothingToOrder":"You have no items to order yet"
 });
 \nexport const translate = (locale: Locale, key: string): string => messages[locale][key] ?? messages.en[key] ?? messages.nb[key] ?? key;
