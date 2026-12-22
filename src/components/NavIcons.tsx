@@ -5,7 +5,6 @@ import CartModal from "./CartModal";
 import { CartIcon, HelpIcon, UserIcon } from "./Icons";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useWishlistStore } from "@/hooks/useWishlistStore";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useT } from "@/i18n/LocaleProvider";
 
 export default function NavIcons() {
@@ -24,7 +23,6 @@ export default function NavIcons() {
 
   return (
     <div className="relative flex items-center text-sm font-medium">
-      <LanguageSwitcher />
       <Link href="/profile" aria-label="My account" className={item}>
         <UserIcon className="h-6 w-6" />
         <span className="hidden lg:inline">{t("myAccount")}</span>
