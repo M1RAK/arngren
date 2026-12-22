@@ -37,21 +37,21 @@ export default function CheckoutPage() {
   const needsAgeAck = lines.some((l) => l.product.licence || l.product.ageRange);
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setD((v) => ({ ...v, [k]: e.target.value }));
 
-  const totalText = shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal,"NOK",locale)} + shipping (to be quoted)`;
+  const totalText = shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal,"NOK",locale)} + ${t("shipping")} (${t("toBeQuoted").toLowerCase()})`;
   const orderText = [
     `Order reference: ${reference}`,
     "",
     ...lines.map((l) => `${l.quantity} × ${l.product.name}${l.product.itemNo ? ` (item ${l.product.itemNo})` : ""} – ${formatMoney(l.product.priceMinor,"NOK",locale)}`),
     "",
-    `Subtotal: ${formatMoney(subtotal)}`,
-    `Shipping: ${shipping.kind === "fixed" ? formatMoney(shipping.amountMinor,"NOK",locale) : "Please quote"}`,
-    `Total: ${totalText}`,
+    `${t("subtotal")}: ${formatMoney(subtotal,"NOK",locale)}`,
+    `${t("shipping")}: ${shipping.kind === "fixed" ? formatMoney(shipping.amountMinor,"NOK",locale) : t("toBeQuoted")}`,
+    `${t("total")}: ${totalText}`,
     "",
-    `Name: ${d.name}`,
-    `Email: ${d.email}`,
-    `Phone: ${d.phone}`,
-    `Address: ${d.address}, ${d.postal} ${d.city}`,
-    d.note ? `Note: ${d.note}` : "",
+    `${t("fullName")}: ${d.name}`,
+    `${t("email")}: ${d.email}`,
+    `${t("phone")}: ${d.phone}`,
+    `${t("address")}: ${d.address}, ${d.postal} ${d.city}`,
+    d.note ? `${t("note")}: ${d.note}` : "",
   ].filter((x, i, a) => !(x === "" && a[i - 1] === "")).join("\n");
   const mailto = `mailto:${company.email}?subject=${encodeURIComponent(`Order ${reference}`)}&body=${encodeURIComponent(orderText)}`;
 
