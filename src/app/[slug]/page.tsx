@@ -26,7 +26,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   const facts: [string, string][] = [
     ...(product.itemNo ? ([[translate(locale, "itemNo"), product.itemNo]] as [string, string][]) : []),
     ...(product.ageRange ? ([[translate(locale, "age"), product.ageRange]] as [string, string][]) : []),
-    ...(product.roadLegal ? ([[translate(locale, "roadUse"), translate(locale, "roadUse")]] as [string, string][]) : []),
+    ...(product.roadLegal ? ([[translate(locale, "roadUse"), locale === "nb" ? "Ja" : "Yes"]] as [string, string][]) : []),
     ...(product.licence ? ([[translate(locale, "licence"), product.licence]] as [string, string][]) : []),
     [translate(locale, "shipping"), shippingText],
   ];
