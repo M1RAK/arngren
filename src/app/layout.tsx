@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -27,15 +29,18 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang={locale} className={`${body.variable} ${display.variable}`}>
       <body>
+        <LocaleProvider locale={locale}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Skip to content
         </a>
         <Navbar />
         <div id="main">{children}</div>
         <Footer />
+        </LocaleProvider>
       </body>
     </html>
   );
