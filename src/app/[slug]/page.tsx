@@ -20,7 +20,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   if (!originalProduct) notFound();
   const product = localizeProduct(originalProduct, locale);
   const category = localizeCategories(getCategories(), locale).find((c) => c.id === product.categoryId);
-  const related = getRelatedProducts(product, 4);
+  const related = getRelatedProducts(originalProduct, 4);
   const discontinued = product.availability === "discontinued";
   const shippingText = shippingLabel(product, locale);
   const facts: [string, string][] = [
