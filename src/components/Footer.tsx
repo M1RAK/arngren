@@ -14,10 +14,10 @@ export default function Footer() {
         <div>
           <h2 className="font-semibold">{t("allProducts")}</h2>
           <div className="mt-4 flex flex-col gap-3 text-sm text-white/60">
-            <Link href="/list">All products</Link>
-            <Link href="/list?cat=electric-vehicles">Electric vehicles</Link>
-            <Link href="/list?cat=electronics">Electronics</Link>
-            <Link href="/list?cat=outdoor-leisure">Outdoor &amp; leisure</Link>
+            <Link href="/list">{t("allProducts")}</Link>
+            <Link href="/list?cat=electric-vehicles">{t("electricVehicles")}</Link>
+            <Link href="/list?cat=electronics">{t("electronics")}</Link>
+            <Link href="/list?cat=outdoor-leisure">{t("outdoorLeisure")}</Link>
           </div>
         </div>
         <div>
