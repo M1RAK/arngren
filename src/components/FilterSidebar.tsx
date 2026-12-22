@@ -1,5 +1,6 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useT } from "@/i18n/LocaleProvider";
 
 type Cat = { slug: string; name: string; productCount?: number };
 
@@ -7,6 +8,7 @@ type TypeOpt = { name: string; count: number };
 
 export default function FilterSidebar({ categories, types = [] }: { categories: Cat[]; types?: TypeOpt[] }) {
   const router = useRouter();
+  const t = useT();
   const search = useSearchParams();
   const active = search.get("cat");
   const activeType = search.get("type");
@@ -28,7 +30,7 @@ export default function FilterSidebar({ categories, types = [] }: { categories: 
   return (
     <aside className="space-y-8 text-sm">
       <div>
-        <h2 className="mb-4 font-bold">Filter by category</h2>
+        <h2 className="mb-4 font-bold">{t("filterCategory")}</h2>
         <ul className="space-y-3">
           {categories.map((c) => (
             <li key={c.slug}>
@@ -49,7 +51,7 @@ export default function FilterSidebar({ categories, types = [] }: { categories: 
       </div>
       {types.length > 0 && (
         <div>
-          <h2 className="mb-4 font-bold">Product type</h2>
+          <h2 className="mb-4 font-bold">{t("productType")}</h2>
           <ul className="space-y-3">
             {types.map((t) => (
               <li key={t.name}>
@@ -70,14 +72,14 @@ export default function FilterSidebar({ categories, types = [] }: { categories: 
         </div>
       )}
       <div>
-        <h2 className="mb-4 font-bold">Price range (NOK)</h2>
+        <h2 className="mb-4 font-bold">{t("priceRange")}</h2>
         <div className="grid grid-cols-2 gap-3">
           <input aria-label="Minimum price in NOK" type="number" min="0" placeholder="0" defaultValue={search.get("min") || ""} onBlur={(e) => setPrice("min", e.target.value)} className={input} />
           <input aria-label="Maximum price in NOK" type="number" min="0" placeholder="Any" defaultValue={search.get("max") || ""} onBlur={(e) => setPrice("max", e.target.value)} className={input} />
         </div>
         {(search.has("min") || search.has("max") || active || activeType) && (
           <button onClick={() => router.push("/list")} className="mt-4 text-brand underline underline-offset-4">
-            Clear filters
+            {t("clearFilters")}
           </button>
         )}
       </div>
