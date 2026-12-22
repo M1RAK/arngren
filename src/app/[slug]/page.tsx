@@ -10,11 +10,16 @@ import { assurances, company, policies } from "@/data/site";
 import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
 import { shippingLabel } from "@/lib/shipping";
+import { headers } from "next/headers";
+import { localizeProduct, localizeCategories } from "@/i18n/catalog";
+import { translate } from "@/i18n/messages";
 
 export default function SinglePage({ params }: { params: { slug: string } }) {
-  const product = getProductBySlug(params.slug);
-  if (!product) notFound();
-  const category = getCategories().find((c) => c.id === product.categoryId);
+  const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
+  const originalProduct = getProductBySlug(params.slug);
+  if (!originalProduct) notFound();
+  const product = localizeProduct(originalProduct, locale);
+  const category = localizeCategories(getCategories(), locale).find((c) => c.id === product.categoryId);
   const related = getRelatedProducts(product, 4);
   const discontinued = product.availability === "discontinued";
   const facts: [string, string][] = [
@@ -28,7 +33,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 md:px-8">
       <nav aria-label="Breadcrumb" className="mb-6 text-xs text-ink/70">
-        <Link href="/" className="hover:text-brand">Home</Link> <span className="mx-1">›</span>
+        <Link href="/" className="hover:text-brand">{translate(locale, "home")}</Link> <span className="mx-1">›</span>
         {category && (<><Link href={`/list?cat=${category.slug}`} className="hover:text-brand">{category.name}</Link> <span className="mx-1">›</span></>)}
         <span>{product.name}</span>
       </nav>
@@ -42,23 +47,23 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <p className="text-3xl font-extrabold">
-              {product.priceFrom && <span className="mr-2 text-base font-medium text-ink/60">From</span>}
+              {product.priceFrom && <span className="mr-2 text-base font-medium text-ink/60">{translate(locale, "from")}</span>}
               {formatMoney(product.priceMinor, product.currency)}
             </p>
             <AvailabilityBadge availability={product.availability} />
             {product.compareAtPriceMinor && (
               <p className="text-sm text-ink/50">
-                Guide price <span className="line-through">{formatMoney(product.compareAtPriceMinor, product.currency)}</span>
+                {translate(locale, "guidePrice")} <span className="line-through">{formatMoney(product.compareAtPriceMinor, product.currency)}</span>
               </p>
             )}
           </div>
 
           {discontinued ? (
             <div className="rounded-2xl border border-line bg-white p-5 text-sm">
-              <p className="font-semibold">This product is discontinued.</p>
+              <p className="font-semibold">{translate(locale, "discontinuedCopy")}</p>
               <p className="mt-1 text-ink/70">Arngren may have a replacement. Ask before you order.</p>
               <a href={`mailto:${company.email}?subject=${encodeURIComponent(`Replacement for ${product.name}`)}`} className="mt-3 inline-block rounded-xl bg-brand px-5 py-2.5 font-semibold text-white hover:bg-brand-dark">
-                Ask about replacements
+                {translate(locale, "askReplacement")}
               </a>
             </div>
           ) : (
@@ -94,7 +99,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
           </div>
           {product.sourceUrl && (
             <a href={product.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-ink/50 underline underline-offset-4 hover:text-brand">
-              View original listing on arngren.net
+              {translate(locale, "originalListing")}
             </a>
           )}
         </div>
@@ -105,7 +110,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
 
       {related.length > 0 && (
         <section className="mt-16">
-          <h2 className="mb-6 text-2xl font-extrabold">You might also like</h2>
+          <h2 className="mb-6 text-2xl font-extrabold">{translate(locale, "youMayLike")}</h2>
           <ProductList products={related} />
         </section>
       )}
