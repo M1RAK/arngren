@@ -5,7 +5,7 @@ import ProductList from "@/components/ProductList";
 import SortBar from "@/components/SortBar";
 import { getCategories, getProductTypes, queryProducts } from "@/lib/catalog";
 import { headers } from "next/headers";
-import { localizeCategories } from "@/i18n/catalog";
+import { localizeCategories, localizeProductType } from "@/i18n/catalog";
 import { translate } from "@/i18n/messages";
 
 type Search = { cat?: string; type?: string; name?: string; min?: string; max?: string; sort?: string; page?: string; view?: string };
@@ -14,6 +14,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
   const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
   const categories = localizeCategories(getCategories(), locale);
   const category = categories.find((item) => item.slug === searchParams.cat);
+  const types = getProductTypes(category?.id).map((item) => ({ ...item, label: localizeProductType(item.name, locale) }));
   const sort =
     searchParams.sort === "price-asc" || searchParams.sort === "price-desc" || searchParams.sort === "newest" || searchParams.sort === "name-asc"
       ? searchParams.sort
@@ -59,7 +60,7 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
         <summary className="cursor-pointer font-semibold">{translate(locale, "filters")}</summary>
         <div className="mt-4">
           <Suspense fallback={null}>
-            <FilterSidebar categories={categories} types={getProductTypes(category?.id)} />
+            <FilterSidebar categories={categories} types={types} />
           </Suspense>
         </div>
       </details>
