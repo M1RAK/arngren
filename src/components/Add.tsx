@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useWishlistStore } from "@/hooks/useWishlistStore";
 import { CartIcon, HeartIcon } from "./Icons";
+import { useT } from "@/i18n/LocaleProvider";
 
 export default function Add({
   productId,
@@ -14,6 +15,7 @@ export default function Add({
   /** True when Arngren confirms price and availability after the order is placed. */
   confirmOnOrder: boolean;
 }) {
+  const t = useT();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
@@ -42,7 +44,7 @@ export default function Add({
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-card transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-stone-300 disabled:shadow-none"
         >
           <CartIcon className="h-5 w-5" />
-          {unavailable ? "Unavailable" : !hydrated ? "Loading cart…" : added ? "Added to cart ✓" : "Add to cart"}
+          {unavailable ? t("unavailable") : !hydrated ? t("loadingCart") : added ? t("added") : t("addToCart")}
         </button>
       </div>
       <button
@@ -52,10 +54,10 @@ export default function Add({
         className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 font-semibold hover:border-brand"
       >
         <HeartIcon className="h-5 w-5" fill={isLiked ? "#ea6a1a" : "none"} stroke={isLiked ? "#ea6a1a" : "currentColor"} />
-        {isLiked ? "In your wishlist" : "Add to wishlist"}
+        {isLiked ? t("inWishlist") : t("addWishlist")}
       </button>
       {confirmOnOrder && (
-        <p className="text-xs text-ink/60">Arngren confirms price and availability when your order is processed. Nothing is charged online.</p>
+        <p className="text-xs text-ink/60">{t("confirmOnOrder")}</p>
       )}
     </div>
   );
