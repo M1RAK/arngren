@@ -25,7 +25,8 @@ export default function Navbar() {
         <div className="hidden min-w-0 flex-1 md:block md:max-w-xl">
           <SearchBar />
         </div>
-        <div className="ml-auto shrink-0">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <LanguageSwitcher />
           <NavIcons />
         </div>
       </div>
@@ -45,7 +46,6 @@ export default function Navbar() {
           <span className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand/15 px-4 py-1.5 text-xs font-semibold text-brand-dark xl:flex">
             <TruckIcon className="h-4 w-4" /> {locale === "nb" ? "Levering i løpet av 2–5 dager" : shippingBadge}
           </span>
-          <LanguageSwitcher />
         </div>
       </nav>
       <div className="px-4 pb-3 md:hidden">
