@@ -93,7 +93,7 @@ export default function CheckoutPage() {
               </div>
             </section>
             <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3.5 font-semibold text-white shadow-card hover:bg-brand-dark">
-              Continue <ArrowRightIcon className="h-4 w-4" />
+              {t("continue")} <ArrowRightIcon className="h-4 w-4" />
             </button>
           </form>
         )}
@@ -114,17 +114,17 @@ export default function CheckoutPage() {
               <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-ink/80">
                 <li>
                   {shipping.kind === "fixed"
-                    ? <>Your total is <strong>{totalText}</strong> including shipping.</>
-                    : <>Your cart has large items, so shipping is quoted. <strong>Send the order first</strong>; Arngren replies with the final total.</>}
+                    ? <>{t("totalIs")} <strong>{totalText}</strong> {locale === "nb" ? "inkludert frakt." : "including shipping."}</>
+                    : <>{t("largeCart")} <strong>{t("sendFirst")}</strong>; {locale === "nb" ? "Arngren svarer med endelig total." : "Arngren replies with the final total."}</>}
                 </li>
                 <li>
-                  Pay by bank transfer{payment.bankAccount ? <> to <strong>{payment.bankAccount}</strong></> : ""}
-                  {" "}or Vipps{payment.vippsNumber ? <> to <strong>{payment.vippsNumber}</strong></> : ""}
-                  {!payment.bankAccount && !payment.vippsNumber ? " (payment details are sent when your order is confirmed)" : ""}.
+                  {locale === "nb" ? "Betal med bankoverføring" : "Pay by bank transfer"}{payment.bankAccount ? <> to <strong>{payment.bankAccount}</strong></> : ""}
+                  {" "}{locale === "nb" ? "eller Vipps" : "or Vipps"}{payment.vippsNumber ? <> to <strong>{payment.vippsNumber}</strong></> : ""}
+                  {!payment.bankAccount && !payment.vippsNumber ? ` ${t("paymentDetails")}` : ""}.
                 </li>
-                <li>{locale === "nb" ? "Send bestillingen på e-post (neste steg). Levering:" : "Send your order by email (next step). Delivery:"} {policies.delivery.toLowerCase()}.</li>
+                <li>{locale === "nb" ? "Send bestillingen på e-post (neste steg). Levering:" : "Send your order by email (next step). Delivery:"} {t("deliveryPolicy").toLowerCase()}.</li>
               </ol>
-              <p className="mt-4 text-sm text-ink/70">{policies.stockNotice}</p>
+              <p className="mt-4 text-sm text-ink/70">{t("stockNotice")}</p>
             </section>
             <section className="space-y-3 rounded-2xl border border-line bg-white p-6 text-sm shadow-card">
               <label className="flex gap-3"><input required type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1 h-4 w-4 accent-brand" /><span>{t("returnWarranty")} {locale === "nb" ? t("returnsPolicy") : policies.returns}</span></label>
@@ -159,12 +159,12 @@ export default function CheckoutPage() {
             {lines.map(({ product, quantity }) => (
               <li key={product.id} className="flex items-center gap-3 text-sm">
                 <div className="relative h-12 w-12 shrink-0 rounded-lg bg-sand"><SafeImage src={product.images[0]?.src || "/product.png"} alt="" fill className="object-contain p-1" /></div>
-                <div className="min-w-0 flex-1"><p className="truncate font-medium">{product.name}</p><p className="text-ink/60">{quantity} × {formatMoney(product.priceMinor)}</p></div>
+                <div className="min-w-0 flex-1"><p className="truncate font-medium">{product.name}</p><p className="text-ink/60">{quantity} × {formatMoney(product.priceMinor,"NOK",locale)}</p></div>
               </li>
             ))}
           </ul>
           <dl className="mt-5 space-y-2 border-t border-line pt-4 text-sm">
-            <div className="flex justify-between"><dt>{t("subtotal")}</dt><dd>{formatMoney(subtotal)}</dd></div>
+            <div className="flex justify-between"><dt>{t("subtotal")}</dt><dd>{formatMoney(subtotal,"NOK",locale)}</dd></div>
             <div className="flex justify-between"><dt>{t("shipping")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(shipping.amountMinor) : "To be quoted"}</dd></div>
             <div className="flex justify-between pt-2 text-lg font-extrabold"><dt>{t("total")}</dt><dd>{shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor) : "TBC"}</dd></div>
           </dl>
