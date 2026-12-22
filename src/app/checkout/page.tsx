@@ -37,14 +37,14 @@ export default function CheckoutPage() {
   const needsAgeAck = lines.some((l) => l.product.licence || l.product.ageRange);
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setD((v) => ({ ...v, [k]: e.target.value }));
 
-  const totalText = shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor) : `${formatMoney(subtotal)} + shipping (to be quoted)`;
+  const totalText = shipping.kind === "fixed" ? formatMoney(subtotal + shipping.amountMinor,"NOK",locale) : `${formatMoney(subtotal,"NOK",locale)} + shipping (to be quoted)`;
   const orderText = [
     `Order reference: ${reference}`,
     "",
-    ...lines.map((l) => `${l.quantity} × ${l.product.name}${l.product.itemNo ? ` (item ${l.product.itemNo})` : ""} – ${formatMoney(l.product.priceMinor)}`),
+    ...lines.map((l) => `${l.quantity} × ${l.product.name}${l.product.itemNo ? ` (item ${l.product.itemNo})` : ""} – ${formatMoney(l.product.priceMinor,"NOK",locale)}`),
     "",
     `Subtotal: ${formatMoney(subtotal)}`,
-    `Shipping: ${shipping.kind === "fixed" ? formatMoney(shipping.amountMinor) : "Please quote"}`,
+    `Shipping: ${shipping.kind === "fixed" ? formatMoney(shipping.amountMinor,"NOK",locale) : "Please quote"}`,
     `Total: ${totalText}`,
     "",
     `Name: ${d.name}`,
