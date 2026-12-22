@@ -22,6 +22,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   const category = localizeCategories(getCategories(), locale).find((c) => c.id === product.categoryId);
   const related = getRelatedProducts(product, 4);
   const discontinued = product.availability === "discontinued";
+  const shippingText = product.shippingOnRequest ? (locale === "nb" ? "Pris oppgis separat" : "Quoted individually") : product.shippingPriceMinor ? `${formatMoney(product.shippingPriceMinor, product.currency, locale)} ${locale === "nb" ? "hjemlevering" : "home delivery"}` : `${formatMoney(19900, "NOK", locale)} ${locale === "nb" ? "standardfrakt" : "standard shipping"}`;
   const facts: [string, string][] = [
     ...(product.itemNo ? ([[translate(locale, "itemNo"), product.itemNo]] as [string, string][]) : []),
     ...(product.ageRange ? ([[translate(locale, "age"), product.ageRange]] as [string, string][]) : []),
@@ -90,8 +91,8 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
                 <div key={a.title} className="flex flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
                   <Icon className="h-6 w-6 shrink-0" />
                   <div>
-                    <p className="font-semibold">{a.title}</p>
-                    <p className="text-ink/60">{a.text}</p>
+                    <p className="font-semibold">{a.icon === "truck" ? translate(locale, "trustDelivery") : a.icon === "shield" ? translate(locale, "trustWarranty") : (locale === "nb" ? "14 dagers returrett" : "14-day return right")}</p>
+                    <p className="text-ink/60">{a.icon === "truck" ? translate(locale, "afterPaymentShort") : a.icon === "shield" ? translate(locale, "onAllGoods") : (locale === "nb" ? "Original stand" : "Original condition")}</p>
                   </div>
                 </div>
               );
