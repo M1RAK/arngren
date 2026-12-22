@@ -74,8 +74,8 @@ export default function FilterSidebar({ categories, types = [] }: { categories: 
       <div>
         <h2 className="mb-4 font-bold">{t("priceRange")}</h2>
         <div className="grid grid-cols-2 gap-3">
-          <input aria-label="Minimum price in NOK" type="number" min="0" placeholder="0" defaultValue={search.get("min") || ""} onBlur={(e) => setPrice("min", e.target.value)} className={input} />
-          <input aria-label="Maximum price in NOK" type="number" min="0" placeholder="Any" defaultValue={search.get("max") || ""} onBlur={(e) => setPrice("max", e.target.value)} className={input} />
+          <input aria-label={t("minPrice")} type="number" min="0" placeholder="0" defaultValue={search.get("min") || ""} onBlur={(e) => setPrice("min", e.target.value)} className={input} />
+          <input aria-label={t("maxPrice")} type="number" min="0" placeholder={t("anyPrice")} defaultValue={search.get("max") || ""} onBlur={(e) => setPrice("max", e.target.value)} className={input} />
         </div>
         {(search.has("min") || search.has("max") || active || activeType) && (
           <button onClick={() => router.push("/list")} className="mt-4 text-brand underline underline-offset-4">
