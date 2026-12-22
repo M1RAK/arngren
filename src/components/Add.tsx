@@ -30,9 +30,9 @@ export default function Add({
     <div className="flex flex-col gap-3">
       <div className="flex gap-3">
         <div className="flex items-center rounded-xl border border-line bg-white">
-          <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="px-4 py-3 disabled:opacity-30">−</button>
+          <button type="button" aria-label={t("decreaseQty")} disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="px-4 py-3 disabled:opacity-30">−</button>
           <span className="min-w-8 text-center text-sm font-semibold">{quantity}</span>
-          <button type="button" aria-label="Increase quantity" disabled={quantity >= maxQuantity} onClick={() => setQuantity((q) => q + 1)} className="px-4 py-3 disabled:opacity-30">+</button>
+          <button type="button" aria-label={t("increaseQty")} disabled={quantity >= maxQuantity} onClick={() => setQuantity((q) => q + 1)} className="px-4 py-3 disabled:opacity-30">+</button>
         </div>
         <button
           type="button"
