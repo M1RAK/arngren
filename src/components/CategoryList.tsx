@@ -2,13 +2,17 @@ import Link from "next/link";
 import { getCategories } from "@/lib/catalog";
 import SafeImage from "./SafeImage";
 import { ChevronRightIcon } from "./Icons";
+import { headers } from "next/headers";
+import { localizeCategories } from "@/i18n/catalog";
 
 export default function CategoryList() {
+  const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
+  const categories = localizeCategories(getCategories(), locale);
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-8">
       {/* swipeable row on small screens, even grid on large ones */}
       <div className="scrollbar-hide -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
-        {getCategories().map((category) => (
+        {categories.map((category) => (
           <Link
             key={category.id}
             href={`/list?cat=${category.slug}`}
