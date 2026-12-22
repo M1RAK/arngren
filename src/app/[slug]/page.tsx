@@ -28,7 +28,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
     ...(product.ageRange ? ([[translate(locale, "age"), product.ageRange]] as [string, string][]) : []),
     ...(product.roadLegal ? ([[translate(locale, "roadUse"), translate(locale, "roadUse")]] as [string, string][]) : []),
     ...(product.licence ? ([[translate(locale, "licence"), product.licence]] as [string, string][]) : []),
-    [translate(locale, "shipping"), shippingLabel(product)],
+    [translate(locale, "shipping"), shippingText],
   ];
 
   return (
