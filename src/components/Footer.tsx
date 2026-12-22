@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} Arngren redesign concept. Independent prototype.
+        © {new Date().getFullYear()} Arngren. {t("prototypeFooter")}
       </div>
     </footer>
   );
