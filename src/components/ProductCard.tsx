@@ -8,6 +8,8 @@ import { useCartStore } from "@/hooks/useCartStore";
 import { useWishlistStore } from "@/hooks/useWishlistStore";
 import { CartIcon, HeartIcon } from "./Icons";
 import AvailabilityBadge from "./AvailabilityBadge";
+import { useT, useLocale } from "@/i18n/LocaleProvider";
+import { localizeProduct } from "@/i18n/catalog";
 
 export default function ProductCard({
   product,
@@ -16,6 +18,9 @@ export default function ProductCard({
   product: Product;
   layout?: "grid" | "list";
 }) {
+  const locale = useLocale();
+  const t = useT();
+  product = localizeProduct(product, locale);
   const addItem = useCartStore((s) => s.addItem);
   const cartHydrated = useCartStore((s) => s.hydrated);
   const liked = useWishlistStore((s) => s.ids.includes(product.id));
@@ -54,7 +59,7 @@ export default function ProductCard({
           </Link>
           <button
             type="button"
-            aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+            aria-label={liked ? t("removeWishlist") : t("addWishlist")}
             aria-pressed={wishlistHydrated && liked}
             onClick={() => toggle(product.id)}
             className="shrink-0 text-ink/70 hover:text-brand"
@@ -74,11 +79,11 @@ export default function ProductCard({
               }}
               className={buttonCls}
             >
-              <CartIcon className="h-4 w-4" /> {added ? "Added ✓" : "Add to cart"}
+              <CartIcon className="h-4 w-4" /> {added ? t("added") : t("addToCart")}
             </button>
           ) : (
             <Link href={`/${product.slug}`} className={buttonCls}>
-              View details
+              {t("viewDetails")}
             </Link>
           )}
         </div>
