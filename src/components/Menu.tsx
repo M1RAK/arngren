@@ -52,7 +52,7 @@ export default function Menu({ categories }: { categories: Cat[] }) {
             <nav id="mobile-menu" aria-label="Main menu" className="absolute left-0 top-0 flex h-full w-[min(86vw,340px)] flex-col overflow-y-auto bg-cream p-4 shadow-2xl">
               <div className="mb-4 flex items-center justify-between">
                 <Logo />
-                <button type="button" aria-label="Close menu" onClick={close} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand">
+                <button type="button" aria-label={t("closeMenu")} onClick={close} className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand">
                   <CloseIcon className="h-6 w-6" />
                 </button>
               </div>
