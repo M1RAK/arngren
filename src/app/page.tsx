@@ -7,6 +7,9 @@ import Slider, { type HeroSlide } from "@/components/Slider";
 import TrustBar from "@/components/TrustBar";
 import { ArrowRightIcon } from "@/components/Icons";
 import { getCategories, getFeaturedProducts, getProductById } from "@/lib/catalog";
+import { headers } from "next/headers";
+import { localizeCategories } from "@/i18n/catalog";
+import { translate } from "@/i18n/messages";
 
 const pick = (ids: string[]) =>
   ids.flatMap((id) => {
@@ -21,7 +24,8 @@ const slides: HeroSlide[] = [
 ];
 
 export default function HomePage() {
-  const categories = getCategories();
+  const locale = headers().get("x-arngren-locale") === "en" ? "en" : "nb";
+  const categories = localizeCategories(getCategories(), locale);
   return (
     <main>
       <Slider slides={slides} />
@@ -36,9 +40,9 @@ export default function HomePage() {
         </div>
         <div className="min-w-0">
           <div className="mb-5 flex items-end justify-between gap-4">
-            <h2 className="text-2xl font-extrabold sm:text-3xl">Popular right now</h2>
+            <h2 className="text-2xl font-extrabold sm:text-3xl">{translate(locale, "popular")}</h2>
             <Link href="/list" className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-medium text-brand underline underline-offset-4">
-              See all products <ArrowRightIcon className="h-4 w-4" />
+              {translate(locale, "seeAll")} <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </div>
           {/* three full rows at xl (4 columns) before any promises */}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useWishlistStore } from "@/hooks/useWishlistStore";
 import { CartIcon, HeartIcon } from "./Icons";
+import { useT } from "@/i18n/LocaleProvider";
 
 export default function Add({
   productId,
@@ -14,6 +15,7 @@ export default function Add({
   /** True when Arngren confirms price and availability after the order is placed. */
   confirmOnOrder: boolean;
 }) {
+  const t = useT();
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
   const addItem = useCartStore((s) => s.addItem);
@@ -28,9 +30,9 @@ export default function Add({
     <div className="flex flex-col gap-3">
       <div className="flex gap-3">
         <div className="flex items-center rounded-xl border border-line bg-white">
-          <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="px-4 py-3 disabled:opacity-30">−</button>
+          <button type="button" aria-label={t("decreaseQty")} disabled={quantity <= 1} onClick={() => setQuantity((q) => q - 1)} className="px-4 py-3 disabled:opacity-30">−</button>
           <span className="min-w-8 text-center text-sm font-semibold">{quantity}</span>
-          <button type="button" aria-label="Increase quantity" disabled={quantity >= maxQuantity} onClick={() => setQuantity((q) => q + 1)} className="px-4 py-3 disabled:opacity-30">+</button>
+          <button type="button" aria-label={t("increaseQty")} disabled={quantity >= maxQuantity} onClick={() => setQuantity((q) => q + 1)} className="px-4 py-3 disabled:opacity-30">+</button>
         </div>
         <button
           type="button"
@@ -42,7 +44,7 @@ export default function Add({
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow-card transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-stone-300 disabled:shadow-none"
         >
           <CartIcon className="h-5 w-5" />
-          {unavailable ? "Unavailable" : !hydrated ? "Loading cart…" : added ? "Added to cart ✓" : "Add to cart"}
+          {unavailable ? t("unavailable") : !hydrated ? t("loadingCart") : added ? t("added") : t("addToCart")}
         </button>
       </div>
       <button
@@ -52,10 +54,10 @@ export default function Add({
         className="flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-6 py-3 font-semibold hover:border-brand"
       >
         <HeartIcon className="h-5 w-5" fill={isLiked ? "#ea6a1a" : "none"} stroke={isLiked ? "#ea6a1a" : "currentColor"} />
-        {isLiked ? "In your wishlist" : "Add to wishlist"}
+        {isLiked ? t("inWishlist") : t("addWishlist")}
       </button>
       {confirmOnOrder && (
-        <p className="text-xs text-ink/60">Arngren confirms price and availability when your order is processed. Nothing is charged online.</p>
+        <p className="text-xs text-ink/60">{t("confirmOnOrder")}</p>
       )}
     </div>
   );

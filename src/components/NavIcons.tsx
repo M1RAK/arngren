@@ -5,9 +5,11 @@ import CartModal from "./CartModal";
 import { CartIcon, HelpIcon, UserIcon } from "./Icons";
 import { useCartStore } from "@/hooks/useCartStore";
 import { useWishlistStore } from "@/hooks/useWishlistStore";
+import { useT } from "@/i18n/LocaleProvider";
 
 export default function NavIcons() {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const items = useCartStore((s) => s.items);
   const hydrated = useCartStore((s) => s.hydrated);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -21,15 +23,15 @@ export default function NavIcons() {
 
   return (
     <div className="relative flex items-center text-sm font-medium">
-      <Link href="/profile" aria-label="My account" className={item}>
+      <Link href="/profile" aria-label={t("myAccount")} className={item}>
         <UserIcon className="h-6 w-6" />
-        <span className="hidden lg:inline">My account</span>
+        <span className="hidden lg:inline">{t("myAccount")}</span>
       </Link>
-      <Link href="/help" aria-label="Help" className={`${item} hidden sm:flex`}>
+      <Link href="/help" aria-label={t("help")} className={`${item} hidden sm:flex`}>
         <HelpIcon className="h-6 w-6" />
-        <span className="hidden lg:inline">Help</span>
+        <span className="hidden lg:inline">{t("help")}</span>
       </Link>
-      <button type="button" aria-label={`Open cart, ${hydrated ? count : 0} items`} onClick={() => setOpen((v) => !v)} className={`${item} relative`}>
+      <button type="button" aria-label={`${t("openCart")}, ${hydrated ? count : 0} ${t("products")}`} onClick={() => setOpen((v) => !v)} className={`${item} relative`}>
         <CartIcon className="h-7 w-7" />
         <span className="absolute right-0 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white">
           {hydrated ? count : 0}

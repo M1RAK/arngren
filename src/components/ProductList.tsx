@@ -1,5 +1,7 @@
+"use client";
 import type { Product } from "@/types/catalog";
 import ProductCard from "./ProductCard";
+import { useT } from "@/i18n/LocaleProvider";
 
 export default function ProductList({
   products,
@@ -8,10 +10,11 @@ export default function ProductList({
   products: Product[];
   layout?: "grid" | "list";
 }) {
+  const t = useT();
   if (!products.length)
     return (
       <div className="rounded-2xl border border-dashed border-line p-12 text-center text-ink/60">
-        No products match those filters. Try widening your search.
+        {t("noProducts")}
       </div>
     );
   return (

@@ -16,8 +16,8 @@ export function estimateShipping(lines: { product: Product; quantity: number }[]
   return { kind: "fixed", amountMinor: highest };
 }
 
-export function shippingLabel(product: Product): string {
-  if (product.shippingOnRequest) return "Quoted individually";
-  if (product.shippingPriceMinor) return `${formatMoney(product.shippingPriceMinor)} home delivery`;
-  return `${formatMoney(policies.shippingDefaultMinor)} standard`;
+export function shippingLabel(product: Product, locale: "nb" | "en" = "nb"): string {
+  if (product.shippingOnRequest) return locale === "nb" ? "Pris oppgis separat" : "Quoted individually";
+  if (product.shippingPriceMinor) return `${formatMoney(product.shippingPriceMinor, "NOK", locale)} ${locale === "nb" ? "hjemlevering" : "home delivery"}`;
+  return `${formatMoney(policies.shippingDefaultMinor, "NOK", locale)} ${locale === "nb" ? "standardfrakt" : "standard shipping"}`;
 }

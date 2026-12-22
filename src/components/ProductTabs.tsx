@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import { useT } from "@/i18n/LocaleProvider";
 
-const tabs = ["Description", "Specifications", "Reviews"] as const;
+const tabs = ["Description", "Specifications"] as const;
 
 export default function ProductTabs({
   description,
@@ -12,19 +13,20 @@ export default function ProductTabs({
   specifications: Record<string, string>;
   sku: string;
 }) {
+  const tr = useT();
   const [tab, setTab] = useState<(typeof tabs)[number]>("Description");
   return (
     <div className="mt-10">
       <div role="tablist" className="flex gap-2 border-b border-line">
-        {tabs.map((t) => (
+        {tabs.map((item) => (
           <button
-            key={t}
+            key={item}
             role="tab"
-            aria-selected={tab === t}
-            onClick={() => setTab(t)}
-            className={`rounded-t-lg px-5 py-3 text-sm font-semibold ${tab === t ? "border-b-2 border-brand bg-white text-ink" : "text-ink/60"}`}
+            aria-selected={tab === item}
+            onClick={() => setTab(item)}
+            className={`rounded-t-lg px-5 py-3 text-sm font-semibold ${tab === item ? "border-b-2 border-brand bg-white text-ink" : "text-ink/60"}`}
           >
-            {t}
+            {item === "Description" ? tr("description") : tr("specifications")}
           </button>
         ))}
       </div>
@@ -43,7 +45,6 @@ export default function ProductTabs({
             <p className="mt-4 text-xs text-ink/50">SKU: {sku}</p>
           </>
         )}
-        {tab === "Reviews" && <p className="text-ink/60">No reviews yet.</p>}
       </div>
     </div>
   );
