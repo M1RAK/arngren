@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import SafeImage from "./SafeImage";
 import { ArrowRightIcon } from "./Icons";
+import { useT } from "@/i18n/LocaleProvider";
 
 export type HeroSlide = {
   title: string;
@@ -13,6 +14,7 @@ export type HeroSlide = {
 };
 
 export default function Slider({ slides }: { slides: HeroSlide[] }) {
+  const t = useT();
   const [current, setCurrent] = useState(0);
   const slide = slides[current];
   return (
