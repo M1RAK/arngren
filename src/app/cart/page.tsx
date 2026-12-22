@@ -58,9 +58,9 @@ export default function CartPage() {
                   {product.licence && <p className="mt-1 text-xs text-amber-700">{t("licence")}: {product.licence}</p>}
                 </div>
                 <div className="flex items-center rounded-lg border border-line">
-                  <button aria-label={`${locale === "nb" ? "Reduser antall" : "Decrease quantity of"} ${product.name}`} disabled={quantity <= 1} onClick={() => setQuantity(product.id, quantity - 1)} className="px-3 py-2 disabled:opacity-30">−</button>
+                  <button aria-label={`${t("decreaseQty")} ${product.name}`} disabled={quantity <= 1} onClick={() => setQuantity(product.id, quantity - 1)} className="px-3 py-2 disabled:opacity-30">−</button>
                   <span className="min-w-6 text-center text-sm">{quantity}</span>
-                  <button aria-label={`${locale === "nb" ? "Øk antall" : "Increase quantity of"} ${product.name}`} disabled={quantity >= (product.stockQuantity ?? 99)} onClick={() => setQuantity(product.id, quantity + 1)} className="px-3 py-2 disabled:opacity-30">+</button>
+                  <button aria-label={`${t("increaseQty")} ${product.name}`} disabled={quantity >= (product.stockQuantity ?? 99)} onClick={() => setQuantity(product.id, quantity + 1)} className="px-3 py-2 disabled:opacity-30">+</button>
                 </div>
                 <strong className="hidden w-28 text-right text-sm sm:block">{formatMoney(product.priceMinor * quantity, product.currency, locale)}</strong>
                 <button aria-label={`${t("remove")} ${product.name}`} onClick={() => remove(product.id)} className="text-ink/50 hover:text-red-600">
