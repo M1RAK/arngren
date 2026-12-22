@@ -1,20 +1,21 @@
-import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/catalog";
+import SafeImage from "./SafeImage";
 import { ChevronRightIcon } from "./Icons";
 
 export default function CategoryList() {
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-8">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      {/* swipeable row on small screens, even grid on large ones */}
+      <div className="scrollbar-hide -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:px-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:pb-0">
         {getCategories().map((category) => (
           <Link
             key={category.id}
             href={`/list?cat=${category.slug}`}
-            className="group relative flex h-36 flex-col justify-between overflow-hidden rounded-2xl border border-line bg-sand p-3 shadow-card"
+            className="group relative flex h-36 w-40 shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-line bg-sand p-3 shadow-card sm:w-44 lg:w-auto"
           >
             <div className="relative h-20">
-              <Image src={category.image} alt="" fill sizes="200px" className="object-contain transition-transform group-hover:scale-105" />
+              <SafeImage src={category.image} alt="" fill sizes="200px" className="object-contain transition-transform group-hover:scale-105" fallbackLabel={category.name} />
             </div>
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold leading-tight">{category.name}</span>

@@ -1,5 +1,5 @@
 "use client";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRightIcon, CheckIcon } from "@/components/Icons";
@@ -154,7 +154,7 @@ export default function CheckoutPage() {
           <ul className="mt-4 space-y-4">
             {lines.map(({ product, quantity }) => (
               <li key={product.id} className="flex items-center gap-3 text-sm">
-                <div className="relative h-12 w-12 shrink-0 rounded-lg bg-sand"><Image src={product.images[0]?.src || "/product.png"} alt="" fill className="object-contain p-1" /></div>
+                <div className="relative h-12 w-12 shrink-0 rounded-lg bg-sand"><SafeImage src={product.images[0]?.src || "/product.png"} alt="" fill className="object-contain p-1" /></div>
                 <div className="min-w-0 flex-1"><p className="truncate font-medium">{product.name}</p><p className="text-ink/60">{quantity} × {formatMoney(product.priceMinor)}</p></div>
               </li>
             ))}

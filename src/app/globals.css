@@ -4,7 +4,15 @@
 
 @layer base {
   body {
-    @apply bg-cream text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
   }
 }
 

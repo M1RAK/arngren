@@ -51,13 +51,22 @@ export default function ListPage({ searchParams }: { searchParams: Search }) {
         </div>
       </section>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
-        <div className="hidden lg:block">
+      <details className="mt-6 rounded-2xl border border-line bg-white p-4 lg:hidden">
+        <summary className="cursor-pointer font-semibold">Filters</summary>
+        <div className="mt-4">
           <Suspense fallback={null}>
             <FilterSidebar categories={categories} types={getProductTypes(category?.id)} />
           </Suspense>
         </div>
-        <div>
+      </details>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <div className="hidden lg:sticky lg:top-36 lg:block lg:self-start">
+          <Suspense fallback={null}>
+            <FilterSidebar categories={categories} types={getProductTypes(category?.id)} />
+          </Suspense>
+        </div>
+        <div className="min-w-0">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink/70">{page.total} products</p>
             <Suspense fallback={null}>

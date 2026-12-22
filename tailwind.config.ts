@@ -8,6 +8,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-body)", "system-ui", "sans-serif"],
+      },
       colors: {
         brand: { DEFAULT: "#ea6a1a", dark: "#d4570d", soft: "#fde8d8" },
         ink: "#1f1a17",

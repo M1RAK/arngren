@@ -82,14 +82,14 @@ export const products: Product[] = [
 
   // ---- Kids' electric cars ----
   make({
-    id: "ev-k-q7", slug: "kids-electric-audi-q7", itemNo: "0807", name: "Audi Q7 SUV, 2-seater, kids' electric car",
+    id: "ev-k-q7", featured: true, slug: "kids-electric-audi-q7", itemNo: "0807", name: "Audi Q7 SUV, 2-seater, kids' electric car",
     description: "Licensed Audi Q7 for ages 1–7 with rubber wheels, independent springs on all four wheels, remote control and a switch to disable the remote on the dashboard. Comes with 230 V charger.",
     categoryId: "electric-vehicles", productType: KIDS, priceMinor: kr(2998), compareAtPriceMinor: kr(3998), ageRange: "1–7 years", shippingOnRequest: true,
     specifications: { "Motors": "2 × 12 V / 2 × 35 W", "Battery": "12 V / 7 Ah", "Speed": "3 speeds (2 forward, 1 reverse), max ~7 km/h", "Run time": "About 60 min", "Charge time": "4–6 h", "Size": "133 × 67 × 56 cm", "Weight": "24 kg", "Max load": "35 kg (tested to 45 kg)", "Extras": "Seat belt, LED driving lights, MP3 input, battery indicator", "Colour": "White" },
     tags: ["audi", "kids"], sourceUrl: SRC.kids, image: img("elbil-Q7black_11_-p-600x399.jpg"),
   }),
   make({
-    id: "ev-k-g63", slug: "kids-electric-mercedes-g63-6wd", itemNo: "1262", name: "Mercedes G63 AMG 6×6, kids' electric car",
+    id: "ev-k-g63", featured: true, slug: "kids-electric-mercedes-g63-6wd", itemNo: "1262", name: "Mercedes G63 AMG 6×6, kids' electric car",
     description: "Six-wheel-drive pickup with a load bed that converts to a seat and an external throttle pedal so an adult can control the speed. Room for two children up to about 6–7 years plus one teen or adult, or four children.",
     categoryId: "electric-vehicles", productType: KIDS, priceMinor: kr(4998), shippingOnRequest: true, ageRange: "About 2–7 years (plus 1 older passenger)",
     specifications: { "Motors": "6 × 35 W (210 W)", "Battery": "12 V / 14 Ah", "Run time": "About 1.5–2 h", "Top speed": "6–7 km/h", "Max load": "100 kg", "Size": "150 × 86 × 77 cm", "Weight": "37 kg net / 46 kg gross", "Colours": "Red (1262), black (1264), white (1268)" },
@@ -160,10 +160,10 @@ export const products: Product[] = [
     description: "Electric bicycles from NOK 7,998. Arngren lists several models, including some with puncture-free tyres and disc brakes; confirm the exact model and price.",
     categoryId: "electric-vehicles", productType: BIKE, priceMinor: kr(7998), priceFrom: true,
     specifications: { "Vehicle type": "Electric bicycle", "Listed price": "From NOK 7,998" },
-    tags: ["ebike"], sourceUrl: SRC.bike, image: img("Sykkel28.ambassador-erc-169x104.jpg"),
+    tags: ["ebike"], sourceUrl: SRC.bike, image: "https://images.pexels.com/photos/20409349/pexels-photo-20409349/free-photo-of-yellow-electric-bike-with-baby-chair.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=900",
   }),
   make({
-    id: "ev-fb-pink", slug: "electric-fatbike-pink-1000w", name: "Electric fatbike 48V/1000W, pink",
+    id: "ev-fb-pink", featured: true, slug: "electric-fatbike-pink-1000w", name: "Electric fatbike 48V/1000W, pink",
     description: "48 V / 1000 W fatbike with hydraulic brakes in pink. Top speed listed at 50–60 km/h.",
     categoryId: "electric-vehicles", productType: BIKE, priceMinor: kr(22998), shippingOnRequest: true,
     specifications: { "Motor": "48 V / 1000 W", "Top speed": "50–60 km/h", "Brakes": "Hydraulic", "Colour": "Pink" },
@@ -181,7 +181,7 @@ export const products: Product[] = [
     description: "Stable three-wheel electric bike designed and made in Denmark, with large wheels. Cargo and roofed variants are also listed.",
     categoryId: "electric-vehicles", productType: BIKE, priceMinor: kr(15998), priceFrom: true, newArrival: true,
     specifications: { "Wheels": "3", "Origin": "Designed and made in Denmark" },
-    tags: ["3-wheel", "cargo"], sourceUrl: SRC.fat, image: img("EL-sykkel-d-MG_9769-203x110.jpg"),
+    tags: ["3-wheel", "cargo"], sourceUrl: SRC.fat, image: "https://images.pexels.com/photos/957157/pexels-photo-957157.jpeg?w=1260&h=750&dpr=1",
   }),
   make({
     id: "ev-whizzy", slug: "electric-scooter-bike-lithium", name: "Electric scooter-bike, lithium, 48V/500W peak",
@@ -200,7 +200,7 @@ export const products: Product[] = [
     tags: ["scooter"], sourceUrl: "http://www.arngren.net/el-scooter-n.html", image: "https://arngren.net/MOPEE.xm5000li-side-right-blue-250px.jpg",
   }),
   make({
-    id: "ev-harley", slug: "electric-scooter-harley-1500w", name: "Electric scooter, Harley style, 60V/1500W, with plates",
+    id: "ev-harley", featured: true, slug: "electric-scooter-harley-1500w", name: "Electric scooter, Harley style, 60V/1500W, with plates",
     description: "Brushless lithium scooter with electric-vehicle plates. Range 80 or 140 km depending on battery, speed about 45–50 km/h. Blue, yellow, black or red.",
     categoryId: "electric-vehicles", productType: SCOOT, priceMinor: kr(12998), roadLegal: true, licence: "Moped licence / 16 years", shippingOnRequest: true,
     specifications: { "Motor": "60 V / 1500 W brushless", "Battery": "Lithium 20 Ah", "Range": "80 or 140 km", "Speed": "About 45–50 km/h", "Colours": "Blue, yellow, black, red" },
@@ -264,7 +264,7 @@ export const products: Product[] = [
     description: "Pocket voice translator. Arngren lists models with 29, 40 and 44 languages from NOK 298–398.",
     categoryId: "electronics", productType: "Gadgets", priceMinor: kr(298), priceFrom: true,
     specifications: { "Languages": "29 – 44, depending on model", "Price range": "NOK 298 – 398" },
-    tags: ["translator"], featured: false, sourceUrl: SRC.electronics, image: "https://www.arngren.net/sitebuilder/images/oversetter.2-170x128.jpg",
+    tags: ["translator"], featured: true, sourceUrl: SRC.electronics, image: "https://www.arngren.net/sitebuilder/images/oversetter.2-170x128.jpg",
   }),
   make({
     id: "el-002", slug: "car-acceleration-meter", name: "Car acceleration meter",
@@ -288,7 +288,7 @@ export const products: Product[] = [
     tags: ["bike"], sourceUrl: "http://www.arngren.net/sykkel-computer.html", image: "https://www.arngren.net/Sykkel-computer.LAV-a.JPG",
   }),
   make({
-    id: "el-h3", slug: "h3-tritium-watch-titanium", name: "H3 tritium watch, titanium, Navy SEAL", 
+    id: "el-h3", featured: true, slug: "h3-tritium-watch-titanium", name: "H3 tritium watch, titanium, Navy SEAL", 
     description: "Titanium watch with self-illuminating tritium markers, listed from NOK 1,998.",
     categoryId: "electronics", productType: "Watches", priceMinor: kr(1998), priceFrom: true,
     specifications: { "Case": "Titanium", "Lighting": "Tritium" },
@@ -355,7 +355,7 @@ export const products: Product[] = [
     specifications: { "Zoom": "20–125x", "Aperture": "2 × 80 mm" }, tags: ["telescope"], sourceUrl: "https://arngren.net/teleskop.html", image: img("kikkert-222652_ts-187x163.jpg"),
   }),
   make({
-    id: "out-solar", slug: "solar-panel-packages", name: "Solar panel packages", description: "Complete solar packages, e.g. a 200 W standard package, from NOK 6,998.",
+    id: "out-solar", featured: true, slug: "solar-panel-packages", name: "Solar panel packages", description: "Complete solar packages, e.g. a 200 W standard package, from NOK 6,998.",
     categoryId: "outdoor-leisure", productType: "Solar", priceMinor: kr(6998), priceFrom: true,
     specifications: { "Example": "Standard 200 W package" }, tags: ["solar"], sourceUrl: "https://arngren.net/solceller.html", image: img("solcellepakke-1-79933_Solcellepakke__Standard_200W_1-163x125.jpg"),
   }),
@@ -386,7 +386,7 @@ export const products: Product[] = [
     specifications: { "Type": "Humanoid robot" }, tags: ["robot"], sourceUrl: "http://www.arngren.net/robosapien-x.html", image: img("robosapien-x-14-116x112.jpg"),
   }),
   make({
-    id: "toy-mip", slug: "self-balancing-robot-mip", name: "Self-balancing robot (MiP)", description: "Autonomous self-balancing robot.", categoryId: "toys-hobbies", productType: "Robots", priceMinor: kr(999),
+    id: "toy-mip", featured: true, slug: "self-balancing-robot-mip", name: "Self-balancing robot (MiP)", description: "Autonomous self-balancing robot.", categoryId: "toys-hobbies", productType: "Robots", priceMinor: kr(999),
     specifications: { "Type": "Self-balancing robot" }, tags: ["robot"], sourceUrl: "http://www.arngren.net/robot-mip.html", image: img("robot-mip-99-97x97.jpg"),
   }),
   make({
