@@ -1,9 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { SearchIcon } from "./Icons";
+import { useT } from "@/i18n/LocaleProvider";
 
 export default function SearchBar() {
   const router = useRouter();
+  const t = useT();
   return (
     <form
       role="search"
@@ -19,8 +21,8 @@ export default function SearchBar() {
       <input
         name="q"
         type="search"
-        aria-label="Search products"
-        placeholder="Search products…"
+        aria-label={t("search")}
+        placeholder={t("searchPlaceholder")}
         className="w-full bg-transparent text-sm outline-none placeholder:text-ink/50"
       />
     </form>
