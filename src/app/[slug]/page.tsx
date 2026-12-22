@@ -22,7 +22,7 @@ export default function SinglePage({ params }: { params: { slug: string } }) {
   const category = localizeCategories(getCategories(), locale).find((c) => c.id === product.categoryId);
   const related = getRelatedProducts(product, 4);
   const discontinued = product.availability === "discontinued";
-  const shippingText = product.shippingOnRequest ? (locale === "nb" ? "Pris oppgis separat" : "Quoted individually") : product.shippingPriceMinor ? `${formatMoney(product.shippingPriceMinor, product.currency, locale)} ${locale === "nb" ? "hjemlevering" : "home delivery"}` : `${formatMoney(19900, "NOK", locale)} ${locale === "nb" ? "standardfrakt" : "standard shipping"}`;
+  const shippingText = shippingLabel(product, locale);
   const facts: [string, string][] = [
     ...(product.itemNo ? ([[translate(locale, "itemNo"), product.itemNo]] as [string, string][]) : []),
     ...(product.ageRange ? ([[translate(locale, "age"), product.ageRange]] as [string, string][]) : []),
