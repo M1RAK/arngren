@@ -46,13 +46,13 @@ export default function Slider({ slides }: { slides: HeroSlide[] }) {
           ))}
         </div>
       </div>
-      <div className="absolute bottom-3 left-4 flex md:left-[max(2rem,calc((100%-80rem)/2+2rem))]" role="tablist" aria-label="Choose slide">
+      <div className="absolute bottom-3 left-4 flex md:left-[max(2rem,calc((100%-80rem)/2+2rem))]" role="tablist" aria-label={t("chooseSlide")}>
         {slides.map((item, index) => (
           <button
             key={item.title}
             role="tab"
             aria-selected={current === index}
-            aria-label={`Show slide ${index + 1}`}
+            aria-label={`${t("showSlide")} ${index + 1}`}
             onClick={() => setCurrent(index)}
             className="p-2"
           >
