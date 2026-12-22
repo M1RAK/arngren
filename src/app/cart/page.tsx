@@ -50,7 +50,7 @@ export default function CartPage() {
             {lines.map(({ product, quantity }) => (
               <div key={product.id} className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 shadow-card">
                 <div className="relative h-20 w-20 shrink-0 rounded-xl bg-sand">
-                  <SafeImage src={product.images[0]?.src || "/product.png"} alt={product.name} fill className="object-contain p-2" />
+                  <SafeImage src={product.images[0]?.src || ""} alt={product.name} fill className="object-contain p-2" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <Link href={`/${product.slug}`} className="font-semibold hover:text-brand">{product.name}</Link>

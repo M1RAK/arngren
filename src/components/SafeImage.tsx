@@ -14,7 +14,7 @@ export default function SafeImage({
 }: ImageProps & { fallbackLabel?: string }) {
   const [failed, setFailed] = useState(false);
   const src = typeof props.src === "string" ? props.src : "";
-  const placeholder = !src || src === "/product.png" || src === "/category.png";
+  const placeholder = !src || src === "/product.png";
 
   if (failed || placeholder) {
     return (
