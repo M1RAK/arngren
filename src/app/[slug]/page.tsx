@@ -6,7 +6,7 @@ import ProductImages from "@/components/ProductImages";
 import ProductList from "@/components/ProductList";
 import ProductTabs from "@/components/ProductTabs";
 import { trustIcons } from "@/components/Icons";
-import { assurances, company, policies } from "@/data/site";
+import { assurances, company } from "@/data/site";
 import { getCategories, getProductBySlug, getRelatedProducts } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
 import { shippingLabel } from "@/lib/shipping";
